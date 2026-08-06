@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "checkedAt": "2026-08-06",
+  "currency": "USD",
+  "ownerProceeds": {
+    "minimumPerPoint": 16,
+    "maximumPerPoint": 24
+  },
+  "guestRentalCost": {
+    "minimumPerPoint": 20,
+    "maximumPerPoint": 25
+  },
+  "sources": [
+    {
+      "name": "David's guest pricing",
+      "url": "https://dvcr-vm2.ventis.ca/dvc-guests/cost-calculator"
+    },
+    {
+      "name": "David's owner pricing",
+      "url": "https://dvcrequest.com/"
+    },
+    {
+      "name": "DVC Rental Store owner pricing",
+      "url": "https://dvcrentalstore.com/blog/june-2026-increased-payouts-for-dvc-rentals/"
+    }
+  ]
+}
