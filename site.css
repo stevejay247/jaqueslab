@@ -58,6 +58,9 @@ a.card:hover{transform:translateY(-5px)}
 .arrow,.soon{position:absolute;right:28px;top:28px;background:#ffffffaf;border-radius:40px;padding:7px 15px}
 .arrow{font:24px/42px Arial;width:42px;padding:0;text-align:center}
 .row{padding:24px 0}
+.tool-link{gap:14px}
+.tool-link .icon{width:48px;flex:none;margin:0}
+.tool-link div{flex:1;min-width:0;overflow-wrap:anywhere}
 .row span{font-size:28px}
 .row h3{font-size:24px;margin-top:8px}
 small{font-size:14px;font-weight:700;color:#19644e}
