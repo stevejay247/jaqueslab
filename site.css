@@ -127,3 +127,14 @@ footer .bar{flex-direction:column;gap:15px}
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 article section{padding:0 0 12px}
+
+/* One manual banner after the page content. */
+.end-banner { margin: 44px auto 0; text-align: center; color: #56636e; font: 11px/22px system-ui, sans-serif; }
+.end-banner .adsbygoogle { display: block; margin: 0 auto; width: 320px; height: 50px; }
+.end-banner:has([data-ad-status="unfilled"]), .end-banner[hidden] { display: none; }
+@media (min-width: 840px) {
+  .end-banner .adsbygoogle { width: 728px; height: 90px; }
+}
+@media (max-width: 369px) {
+  .end-banner, .end-banner .adsbygoogle { display: none; }
+}
