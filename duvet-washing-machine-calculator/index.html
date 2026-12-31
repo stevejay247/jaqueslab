@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duvet Washing Machine Checker UK | Will It Fit? | JaquesLab</title>
+<meta name="description" content="Can you wash a king-size duvet in an 8 kg or 9 kg machine? Check size, tog, filling, and programme limits, then compare home and launderette costs.">
+<link rel="canonical" href="https://jaqueslab.uk/duvet-washing-machine-calculator/">
+<link rel="icon" href="/assets/mark.svg">
+<meta property="og:site_name" content="JaquesLab">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Duvet Washing Machine Checker UK | Will It Fit?">
+<meta property="og:description" content="Can you wash a king-size duvet in an 8 kg or 9 kg machine? Check size, tog, filling, and programme limits, then compare home and launderette costs.">
+<meta property="og:url" content="https://jaqueslab.uk/duvet-washing-machine-calculator/">
+<meta property="og:image" content="https://jaqueslab.uk/assets/duvet-washing-machine-calculator.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Duvet Washing Machine Checker UK | Will It Fit?",
+      "url": "https://jaqueslab.uk/duvet-washing-machine-calculator/",
+      "description": "Can you wash a king-size duvet in an 8 kg or 9 kg machine? Check size, tog, filling, and programme limits, then compare home and launderette costs.",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@type": "Organization",
+        "name": "JaquesLab",
+        "url": "https://jaqueslab.uk/"
+      },
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "JaquesLab",
+          "item": "https://jaqueslab.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://jaqueslab.uk/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Duvet Washing Machine Checker UK | Will It Fit?",
+          "item": "https://jaqueslab.uk/duvet-washing-machine-calculator/"
+        }
+      ]
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/duvet-washing-machine-calculator/style.css">
+<script defer src="/site.js"></script><script defer src="checker.js"></script><script defer src="view.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="/"><img src="/assets/mark.svg" alt="">JaquesLab</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="/#apps">Apps</a><a href="/tools/" aria-current="page">Tools</a><a href="/guides/">Guides</a><a class="contact" href="mailto:hello@jaqueslab.uk">Get in touch ↗</a></nav></div></header><main class="wrap calculator">
+<div class="crumb"><a href="/">JaquesLab</a> / <a href="/tools/">Tools</a> / Duvet care</div>
+<h1>Duvet Washing Machine <em>Checker</em></h1>
+<p>Will your duvet fit in your washing machine? Check one dry duvet against the care label and your machine’s limits, then <a href="#compare">compare home and launderette costs</a>.</p>
+<noscript>Enable JavaScript to check your duvet. You can still read the size guide below.</noscript>
+<div class="layout">
+<form id="checker" autocomplete="off">
+<h2>Your duvet</h2>
+<div class="pairing">
+<label>UK size<select id="size"><option>Single</option><option>Double</option><option selected>King</option><option>Super king</option><option>Other</option></select></label>
+<label>Tog rating<input id="tog" type="number" min="0.1" max="100" step="any" placeholder="e.g. 10.5"></label>
+</div>
+<label>Filling<select id="fill"><option>Unknown</option><option>Synthetic</option><option>Feather or down</option><option>Wool</option><option>Silk or other</option></select></label>
+<label>Does the label allow machine washing?<select id="care"><option value="unknown">I need to check</option><option value="yes">Yes, following the label</option><option value="no">No, including hand wash only</option></select></label>
+<h2>Your washing machine</h2>
+<label>Rated capacity (kg)<input id="capacity" type="number" min="0.1" max="100" step="any" value="9" required></label>
+<label>Does the programme allow this size, filling, and the care label’s wash settings?<select id="manual"><option value="unknown">I haven’t checked the manual</option><option value="yes">Yes, I’ve checked all restrictions</option><option value="no">No, it excludes this duvet</option></select></label>
+<p>Enter any limits listed for this programme. Leave a box blank if it doesn’t apply. Weigh the whole dry duvet without its removable cover.</p>
+<div class="pairing">
+<label>Dry duvet (kg)<input id="weight" type="number" step="any" min="0.01" max="100" placeholder="If known"></label>
+<label>Max load (kg)<input id="limit" type="number" step="any" min="0.01" max="100" placeholder="Programme"></label>
+</div>
+<label>Maximum tog for this programme<input id="maxTog" type="number" step="any" min="0.1" max="100" placeholder="If specified"></label>
+<label>Does it fit loosely with room to move?<select id="fit"><option value="unknown">Not checked yet</option><option value="yes">Yes, it can move freely</option><option value="no">No, it’s tightly packed</option></select></label>
+<label>How can you dry it fully under the label’s instructions?<select id="dry"><option value="unknown">I need to check</option><option value="air">Air dry</option><option value="tumble">Tumble dry in a suitable dryer</option><option value="no">No suitable method available</option></select></label>
+<div class="buttons"><button class="btn">Check my duvet ↓</button><button type="reset" class="quiet">Reset</button></div>
+</form>
+<div id="result" tabindex="-1" aria-live="polite"></div>
+</div>
+<div id="compare">
+<h2>Home or launderette? Compare the cost</h2>
+<p>These are editable examples for one duvet, not live prices. Use electricity for the full wash and drying time. Include detergent in the launderette price if you pay for it separately.</p>
+<form id="prices" autocomplete="off">
+<div class="columns">
+<div><h3>At home</h3>
+<div class="pairing">
+<label>Electricity (p/kWh)<input id="rate" value="25"></label>
+<label>Wash (kWh)<input id="washEnergy" value="0.9"></label>
+<label>Detergent (£)<input id="detergent" value="0.20"></label>
+<label>Drying (kWh)<input id="dryEnergy" value="2"></label>
+<label>Water (litres)<input id="litres" value="65"></label>
+<label>Water &amp; sewerage (£/m³)<input id="water" value="4"></label>
+</div>
+<p>Enter zero for unmetered water or drying without electricity.</p>
+</div>
+<div><h3>At the launderette</h3>
+<label>Wash price (£)<input id="shopWash" value="8"></label>
+<label>Drying charge<select id="billing"><option value="timed">Per block of minutes</option><option value="flat">Fixed amount or included</option></select></label>
+<div class="pairing" id="timing">
+<label>£ per block<input id="price" value="1"></label>
+<label>Minutes per block<input id="block" value="10"></label>
+<label>Minutes needed<input id="minutes" value="35"></label>
+</div>
+<label id="fixed" hidden>Drying price (£), zero if included<input id="flat" value="0"></label>
+</div>
+</div>
+<div id="totals" aria-live="polite"></div>
+<button type="reset" class="quiet">Reset example prices</button>
+</form></div>
+<article class="narrow">
+<h2>Can I wash a king-size duvet in an 8 kg or 9 kg washing machine?</h2>
+<p>Possibly. The <a href="https://www.hotpoint.co.uk/blog/buying-guides/laundry/washing-machines/duvet-sizes">Hotpoint duvet guide</a> gives 8 kg as a starting point for a king and suggests 9 kg for more room. The programme on your model may have a smaller limit. For example, the <a href="https://storage.beko.co.uk/bekoupload/manuals/WMX86231W.pdf#page=29">Beko WMX86231W manual</a> limits its duvet cycle to one double fibre duvet up to 200 × 200 cm.</p>
+<h2>What size washing machine do I need for a duvet?</h2>
+<p>These general starting points use Hotpoint’s size guidance. The kg figure refers to the machine rating. It doesn’t tell you how much the duvet weighs.</p>
+<table><thead><tr><th>UK duvet</th><th>Machine rating to check</th></tr></thead><tbody><tr><td>Single</td><td>6 kg</td></tr><tr><td>Double</td><td>8 kg</td></tr><tr><td>King</td><td>8 kg</td></tr><tr><td>Super king</td><td>9 kg</td></tr></tbody></table>
+<p>Check both the duvet label and the machine handbook. If they conflict or the filling can’t move freely, stop and ask the manufacturer. A larger drum won’t change a hand-wash-only label.</p>
+<details><summary>Can I wash a 13.5 tog duvet at home?</summary><p>Tog measures warmth. Two duvets with the same tog can have different weights and bulk. Check the <a href="https://www.johnlewis.com/buying-guides/duvets-and-pillows-buying-guide">John Lewis tog guide</a>. Use the actual dry weight for a kg limit and compare tog only when the manual specifies a tog limit.</p></details>
+<details><summary>Can I tumble dry a feather or down duvet?</summary><p>Check the care label and the dryer manual before choosing a heat setting. Follow the maker’s instructions and make sure the filling is dry throughout before storing it. See the <a href="https://www.soakandsleep.com/pages/duvet-care-guide">Soak &amp; Sleep care guide</a>.</p></details>
+<details><summary>How much does it cost to wash and dry a duvet?</summary><p>At 25p per kWh, 0.9 kWh for washing and 2 kWh for drying cost about 73p in electricity. Add detergent and metered water. At a launderette charging £1 per 10 minutes, 35 minutes needs four blocks, so an £8 wash comes to £12 with drying. Travel, standing charges, and machine wear are excluded.</p></details>
+<a class="row" href="/eco-vs-quick-wash-calculator/">Compare Eco and Quick Wash costs <span>→</span></a>
+<a class="row" href="/delay-calculator/">Work out your appliance delay timer <span>→</span></a>
+<a class="row" href="/tools/">All free tools <span>→</span></a>
+</article>
+<aside class="end-banner" aria-label="Advertisements">
+  <span>Advertisements</span>
+  <ins class="adsbygoogle" data-ad-client="ca-pub-5873316414022120" data-ad-slot="6611913178"></ins>
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5873316414022120" onerror="this.parentElement.hidden=true"></script>
+  <script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside></main><footer><div class="wrap bar"><a class="brand" href="/"><img src="/assets/mark.svg" alt="">JaquesLab</a><a href="mailto:hello@jaqueslab.uk">hello@jaqueslab.uk</a><a href="/privacy.html">Privacy policy</a><small>© 2026 Jaques Lab</small></div></footer></body></html>

@@ -20,13 +20,14 @@ The calculators run in the browser. NightRate helps you work out a delay setting
 
 - [Washing Machine & Dishwasher Delay Timer Calculator](https://jaqueslab.uk/delay-calculator/) Calculate the start or finish delay for your washing machine or dishwasher. Enter your off-peak electricity hours, programme length, and timer steps.
 - [Sleep Calculator – What Time Should I Go to Bed?](https://jaqueslab.uk/bedtime-calculator/) What time should you go to bed? Enter your wake-up time and how long you take to fall asleep to compare estimated bedtimes based on 90-minute sleep cycles.
-- [Free UK planning tools and calculators](https://jaqueslab.uk/tools/) Compare working weeks, plan leave, check pensions, and calculate wash costs, curtain spacing, timers, and bedtimes. Free browser tools with no account required.
+- [Free UK planning tools and calculators](https://jaqueslab.uk/tools/) Check duvet sizes, compare wash costs and working weeks, plan leave, and calculate pensions, curtain spacing, timers, and bedtimes. Free browser tools with no account required.
 - [UK Annual Leave Maximiser – Bank Holiday Planner](https://jaqueslab.uk/annual-leave-maximiser/) Find the best days to book off around UK bank holidays. Compare two work patterns, use separate leave years, avoid school holidays, and export your calendar.
 - [Shift Worker Weekends Off Calculator](https://jaqueslab.uk/weekends-off-calculator/) Count free weekends on a 4 on, 4 off or custom shift pattern. Check overnight shifts, compare two rotas, and download shared weekends to your calendar.
 - [Pension Salary Sacrifice Calculator UK 2026/27](https://jaqueslab.uk/pension-salary-sacrifice-calculator/) Compare monthly take-home pay before and after a pension increase, or set a budget. Includes Scottish tax, student loans, employer matching, and the 2029 NI cap.
 - [Eco vs Quick Wash Cost Calculator UK](https://jaqueslab.uk/eco-vs-quick-wash-calculator/) Compare Eco and Quick Wash costs for your washing machine or dishwasher. Check load sizes, off-peak electricity, metered water, and savings per week and year.
 - [Curtain Hook Spacing Calculator](https://jaqueslab.uk/curtain-hook-spacing-calculator/) Find which pencil-pleat pockets to use for each curtain. Enter hooks or gliders, get a mirrored spacing plan, and tick off each hook as you fit it.
 - [Best Day Off Work Calculator UK](https://jaqueslab.uk/best-day-off-work-calculator/) Compare three-day, four-day, and compressed working weeks across five years of UK bank holidays. Find the best weekday off for long weekends or shorter work runs.
+- [Duvet Washing Machine Checker UK](https://jaqueslab.uk/duvet-washing-machine-calculator/) Can you wash a king-size duvet in an 8 kg or 9 kg machine? Check size, tog, filling, and programme limits, then compare home and launderette costs.
 
 ## Guides
 
