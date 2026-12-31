@@ -58,7 +58,7 @@ function bedtimes() {
       ' · ' + n + ' cycles (' + ['6h, short night','7h 30m','9h'][n-4] + ')</div>';
   }).join('');
 }
-const form = $('form:not(#leave)');
+const form = $('#wake, #start')?.form;
 if (form) {
   const update = () => {
     $('output').innerHTML = form.checkValidity() ? ($('#wake') ? bedtimes() : schedule()) : 'Check your inputs.';

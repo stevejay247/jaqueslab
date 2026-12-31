@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift Worker Weekends Off Calculator | 4 On 4 Off | JaquesLab</title>
+<meta name="description" content="Count free weekends on a 4 on, 4 off or custom shift pattern. Check overnight shifts, compare two rotas, and download shared weekends to your calendar.">
+<link rel="canonical" href="https://jaqueslab.uk/weekends-off-calculator/">
+<link rel="icon" href="/assets/mark.svg">
+<meta property="og:site_name" content="JaquesLab">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Shift Worker Weekends Off Calculator | 4 On 4 Off">
+<meta property="og:description" content="Count free weekends on a 4 on, 4 off or custom shift pattern. Check overnight shifts, compare two rotas, and download shared weekends to your calendar.">
+<meta property="og:url" content="https://jaqueslab.uk/weekends-off-calculator/">
+<meta property="og:image" content="https://jaqueslab.uk/assets/weekends-off-calculator.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Shift Worker Weekends Off Calculator",
+      "url": "https://jaqueslab.uk/weekends-off-calculator/",
+      "description": "Count free weekends on a 4 on, 4 off or custom shift pattern. Check overnight shifts, compare two rotas, and download shared weekends to your calendar.",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@type": "Organization",
+        "name": "JaquesLab",
+        "url": "https://jaqueslab.uk/"
+      },
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "JaquesLab",
+          "item": "https://jaqueslab.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://jaqueslab.uk/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Shift Worker Weekends Off Calculator",
+          "item": "https://jaqueslab.uk/weekends-off-calculator/"
+        }
+      ]
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/weekends-off-calculator/style.css">
+<script defer src="/site.js"></script><script defer src="rota.js"></script><script defer src="view.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="/"><img src="/assets/mark.svg" alt="">JaquesLab</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="/#apps">Apps</a><a href="/tools/" aria-current="page">Tools</a><a href="/guides/">Guides</a><a class="contact" href="mailto:hello@jaqueslab.uk">Get in touch ↗</a></nav></div></header><main class="wrap wk">
+<div class="crumb"><a href="/">JaquesLab</a> / <a href="/tools/">Tools</a> / Shift work</div>
+<h1>Shift Worker <em>Weekends Off</em> Calculator</h1>
+<p class="intro">How many weekends do you get off on a 4 on, 4 off rota? Check your shift times, including Friday nights that run into Saturday. Compare two rotas to find weekends you’re both free.</p>
+<noscript>Turn on JavaScript to calculate your dates. You can still read the worked example below.</noscript>
+<form id="rota">
+<div class="split"><label>Calendar year<select id="year"></select></label><label>Compare schedules<select id="count"><option value="1">One rota</option><option value="2">Two rotas</option></select></label></div>
+<div id="profiles"></div>
+<details id="customWindow"><summary>Change the weekend hours</summary>
+<p>Choose the time you want clear of work. For a weekend away, try Friday at 18:00 until Sunday at 20:00.</p>
+<div class="split">
+<div><label>Weekend starts<select id="sd"><option value="-1">Friday</option><option value="0" selected>Saturday</option></select></label><label>Start time<input type="time" id="st" required value="00:00"></label></div>
+<div><label>Weekend ends<select id="ed"><option value="1">Sunday</option><option value="2" selected>Monday</option></select></label><label>End time<input type="time" id="et" required value="00:00"></label></div>
+</div></details>
+<p id="windowText"></p>
+<p id="error" role="alert" tabindex="-1"></p>
+<div class="actions"><button class="btn" type="submit">Find weekends off →</button><button type="button" id="example" class="quiet">Try the 2027 example</button></div>
+<p class="hint">Your rota stays in this tab. No account or upload needed.</p>
+</form>
+<template id="profile">
+<fieldset><legend></legend>
+<label>Shift pattern<select class="pattern">
+<option value="DDNNOOOO">4 on, 4 off · 2 days, 2 nights</option>
+<option value="DDDDOOOO">4 on, 4 off · days</option>
+<option value="NNNNOOOO">4 on, 4 off · nights</option>
+<option value="DDOO">2 on, 2 off · days</option>
+<option value="DDDOOO">3 on, 3 off · days</option>
+<option value="DDDDDOO">5 on, 2 off · days</option>
+<option value="DDOODDDOODDOOO">2-2-3 · days</option>
+<option value="custom">Custom repeating rota</option></select></label>
+<label class="custom" hidden>Cycle in order · D = day, N = night, O = off<input class="code" type="text" pattern="[dDnNoO]{1,56}" required maxlength="56" value="DDNNOOOO" autocomplete="off" spellcheck="false"><span class="hint">Enter up to 56 letters, one per day. For example, DDNN followed by four days off is DDNNOOOO.</span></label>
+<label>First date of a cycle<input type="date" min="1901-01-01" max="2199-12-31" class="anchor" required></label>
+<p class="hint">Pick a known first day, even in another year. The rota repeats forwards and backwards from here.</p>
+<div class="patternView" aria-label="Cycle preview"></div>
+<div class="split day"><label>Day shift starts<input required type="time" value="07:00"></label><label>Day shift ends<input required type="time" value="19:00"></label></div>
+<div class="split night"><label>Night shift starts<input required type="time" value="19:00"></label><label>Night shift ends<input required type="time" value="07:00"></label></div>
+</fieldset>
+</template>
+<section id="results" tabindex="-1" aria-label="Your weekends" hidden></section>
+<article class="narrow calculator">
+<h2>How many weekends off do you get on 4 on, 4 off?</h2>
+<p>The answer depends on when the pattern starts and whether you work nights. Four shifts followed by four rest days make an eight-day cycle, so your days off move through the week.</p>
+<div class="example"><h3>Why 19 weekends can become 13</h3>
+<p>Start on Friday 1 January 2027. Work two 07:00–19:00 days, then two 19:00–07:00 nights, followed by four days off. No shift starts on either day of 19 weekends. But on six of those Saturdays you’re still working until 07:00.</p>
+<p>That leaves <strong>13 completely free weekends</strong>. On Saturday 6 February, for example, the previous night’s shift finishes at 07:00. If you only need Saturday afternoon and Sunday free, change the weekend start time.</p></div>
+<h2>How the weekend calculator works</h2>
+<details><summary>Does a Friday night shift count as weekend work?</summary><p>Yes, if it overlaps your chosen hours. By default, the weekend runs from Saturday at 00:00 up to Monday at 00:00. A shift finishing exactly at the start or beginning exactly at the end doesn’t overlap. A Sunday night shift starting at 19:00 counts.</p></details>
+<details><summary>Can I compare my rota with my partner’s?</summary><p>Choose two rotas and set each person’s pattern, first date, and shift times. You’ll see each person’s free weekends, the dates you share, and which shifts get in the way. You can also compare two possible job schedules.</p></details>
+<details><summary>Which year does a New Year weekend belong to?</summary><p>We use the year of the Saturday. We still check any Friday or Sunday outside that year. All times are local clock times. The calculator checks when shifts overlap, without calculating paid hours.</p></details>
+<details><summary>Are bank holidays and overtime included?</summary><p>The calculator repeats your usual rota without assuming bank holidays off. Check overtime, swaps, leave, and any time you need after a night shift before making plans. Use the Annual Leave Maximiser to plan longer breaks.</p></details>
+<a class="row" href="/annual-leave-maximiser/">Plan around UK bank holidays <span>→</span></a>
+<a class="row" href="/sleepwindow/">Explore SleepWindow <span>→</span></a>
+<a class="row" href="/tools/">All free tools <span>→</span></a>
+</article>
+<aside class="end-banner" aria-label="Advertisements">
+  <span>Advertisements</span>
+  <ins class="adsbygoogle" data-ad-client="ca-pub-5873316414022120" data-ad-slot="6611913178"></ins>
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5873316414022120" onerror="this.parentElement.hidden=true"></script>
+  <script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside></main><footer><div class="wrap bar"><a class="brand" href="/"><img src="/assets/mark.svg" alt="">JaquesLab</a><a href="mailto:hello@jaqueslab.uk">hello@jaqueslab.uk</a><a href="/privacy.html">Privacy policy</a><small>© 2026 Jaques Lab</small></div></footer></body></html>
