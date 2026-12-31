@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK Annual Leave Maximiser – Bank Holiday Planner | JaquesLab</title>
+<meta name="description" content="Find the best days to book off around UK bank holidays. Compare two work patterns, use separate leave years, avoid school holidays, and export your calendar.">
+<link rel="canonical" href="https://jaqueslab.uk/annual-leave-maximiser/">
+<link rel="icon" href="/assets/mark.svg">
+<meta property="og:site_name" content="JaquesLab">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="UK Annual Leave Maximiser – Bank Holiday Planner">
+<meta property="og:description" content="Find the best days to book off around UK bank holidays. Compare two work patterns, use separate leave years, avoid school holidays, and export your calendar.">
+<meta property="og:url" content="https://jaqueslab.uk/annual-leave-maximiser/">
+<meta property="og:image" content="https://jaqueslab.uk/assets/annual-leave-maximiser.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "UK Annual Leave Maximiser \u2013 Bank Holiday Planner",
+      "url": "https://jaqueslab.uk/annual-leave-maximiser/",
+      "description": "Find the best days to book off around UK bank holidays. Compare two work patterns, use separate leave years, avoid school holidays, and export your calendar.",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@type": "Organization",
+        "name": "JaquesLab",
+        "url": "https://jaqueslab.uk/"
+      },
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "JaquesLab",
+          "item": "https://jaqueslab.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://jaqueslab.uk/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Annual Leave Maximiser",
+          "item": "https://jaqueslab.uk/annual-leave-maximiser/"
+        }
+      ]
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/annual-leave-maximiser/leave.css">
+<script defer src="/site.js"></script><script defer src="engine.js"></script><script defer src="planner.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="/"><img src="/assets/mark.svg" alt="">JaquesLab</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="/#apps">Apps</a><a href="/tools/" aria-current="page">Tools</a><a href="/guides/">Guides</a><a class="contact" href="mailto:hello@jaqueslab.uk">Get in touch ↗</a></nav></div></header><main class="wrap leave">
+<div class="crumb"><a href="/">JaquesLab</a> / <a href="/tools/">Tools</a> / UK bank holidays</div>
+<h1>Annual Leave <em>Maximiser</em></h1>
+<p class="lead">Find the best days to book off around UK bank holidays. Plan on your own or match two work schedules to see how much time you can take together.</p>
+<noscript>Enable JavaScript to calculate your dates. The worked example below is still available.</noscript>
+<form id="leave">
+<div class="step"><h2>1. Choose your break</h2>
+<div class="fields"><label>Plan for<select id="party"><option value="1">Just me</option><option value="2">Two people</option></select></label>
+<label>What matters most?<select id="goal"><option value="total">Most total days off</option><option value="longest">Longest single break</option><option value="weekends">Most long weekends</option><option value="fortnight">14 days with the least leave</option></select></label></div>
+<div class="fields"><label>From<input id="from" type="date" required></label><label>To (inclusive)<input id="to" type="date" required></label></div>
+<div class="inline" id="years"></div><p class="hint" id="source" role="status">Checking bank holiday dates…</p></div>
+<div class="step"><h2>2. Set your working days</h2><p class="hint">Use whole days available to book, after any compulsory deductions. Enter the remaining balance at the start of the dates above. Select the days you work each week or choose a repeating rota.</p>
+<div id="people"></div></div>
+<template id="profile">
+<fieldset class="profile"><legend></legend>
+<div class="fields"><label>Bank holiday calendar<select class="region"><option value="england-and-wales">England and Wales</option><option value="scotland">Scotland</option><option value="northern-ireland">Northern Ireland</option></select></label>
+<label>Working pattern<select class="pattern"><option value="week">Weekly or part-time</option><option value="11110000">4 on, 4 off</option><option value="1100">2 on, 2 off</option><option value="custom">Custom repeating rota</option></select></label></div>
+<div class="week inline"></div><div class="rotation fields" hidden><label>First day of the cycle<input type="date" class="anchor" required></label><label class="custom">Rota (W = work, O = off)<input class="code" required pattern="[wWoO]{2,56}" value="WWOOWWOO" maxlength="56"></label></div>
+<div class="fields"><label>Annual allowance<input class="allow" type="number" min="0" max="60" required value="25"></label><label>Days remaining<input class="balance" type="number" min="0" max="60" required value="25"></label></div>
+<div class="fields"><label>Leave year starts in<select class="month"></select></label><label>On day of month<input class="renew" type="number" min="1" max="31" value="1" required></label></div>
+<label class="next">Available after renewal<input type="number" min="0" max="60" required value="25"></label>
+<label class="inline"><input class="bank" type="checkbox" checked> I get bank holidays off</label>
+<details><summary>Check or change individual bank holidays</summary><p class="hint">Tick dates you have off without needing to book leave. Changing region resets these choices.</p><div class="holidays"></div></details>
+</fieldset></template>
+<div class="step"><h2>3. Fine-tune your dates</h2><p class="hint">Optional. Add a trip you want to include, dates you can’t take off, or school holiday periods. Use your <a href="https://www.gov.uk/school-term-holiday-dates">local term dates</a>.</p>
+<label>School holidays<select id="school"><option value="any">No preference</option><option value="only">Only during dates I enter</option><option value="avoid">Avoid dates I enter</option></select></label>
+<div id="ranges"></div><button type="button" class="quiet" id="add">+ Add date range</button>
+</div>
+<div class="inline"><span id="edits"></span><button type="button" id="undo" class="quiet" hidden>Clear calendar changes</button></div><p id="error" tabindex="-1" role="alert"></p>
+<button type="submit" id="go" class="btn" disabled>Find my best dates →</button>
+<p class="hint">Your entries stay in this browser tab. No account or sign-up needed.</p>
+</form>
+<section id="result" hidden tabindex="-1" aria-label="Suggested leave dates"></section>
+<article class="narrow calculator">
+<h2>How to maximise annual leave around bank holidays</h2>
+<p>Start with a bank holiday that falls next to your usual days off. Compare booking the working days before it with booking the days after. If you’re planning together, check what each person needs to request.</p>
+<div class="example"><h3>Four days of leave for ten days off</h3><p>In England and Wales, Good Friday falls on 26 March 2027 and Easter Monday on 29 March. If you work Monday to Friday and have both holidays off, book 30 March to 2 April for a break from 26 March to 4 April. A partner working Tuesday to Thursday needs just three days.</p><p>If your leave renews on 1 April, the first two days come from your old balance and the last two from your new one.</p></div>
+<h2>How does the calculator choose dates?</h2>
+<p>For total time off, it adds up separate breaks of at least three days that use leave. A long weekend includes Saturday, Sunday, and at least one adjacent day. Longer single breaks can include time you already have off. A fortnight is exactly 14 days. Required dates always take priority.</p>
+<details><summary>Can we plan around two different leave years?</summary><p>Yes. Each person can choose a renewal date, working pattern, and available days for each leave year. Plan up to 366 days at a time with one renewal per person and up to 60 bookable days per person per leave year. For rotating shifts, use the date a shift starts. Check any overnight finish before booking travel.</p></details>
+<details><summary>Which dates count as bank holidays?</summary><p>Choose England and Wales, Scotland, or Northern Ireland. Check which dates you have off with your employer, including any local differences. The planner uses <a href="https://www.gov.uk/bank-holidays">GOV.UK bank holidays</a> and does not calculate your employment entitlement.</p></details>
+<details><summary>What if a leave request is declined?</summary><p>Choose the date in the calendar and exclude it. The planner will recalculate using your other preferences. You can also exclude a whole suggested break or undo exclusions.</p></details>
+<p class="note">Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Confirm dates with your employer before booking.</p>
+<a class="row tool-link" href="/whimsytrip/"><img class="icon" src="/assets/30.jpg" alt="" width="48" height="48"><div><small>Planning a Disney holiday?</small><h3>Organise it with WhimsyTrip</h3></div><span>→</span></a>
+<a class="row" href="/tools/">All free tools <span>→</span></a>
+</article>
+<aside class="end-banner" aria-label="Advertisements">
+  <span>Advertisements</span>
+  <ins class="adsbygoogle" data-ad-client="ca-pub-5873316414022120" data-ad-slot="6611913178"></ins>
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5873316414022120" onerror="this.parentElement.hidden=true"></script>
+  <script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside></main><footer><div class="wrap bar"><a class="brand" href="/"><img src="/assets/mark.svg" alt="">JaquesLab</a><a href="mailto:hello@jaqueslab.uk">hello@jaqueslab.uk</a><a href="/privacy.html">Privacy policy</a><small>© 2026 Jaques Lab</small></div></footer></body></html>

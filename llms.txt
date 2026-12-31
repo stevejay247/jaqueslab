@@ -20,6 +20,8 @@ The calculators run in the browser. NightRate helps you work out a delay setting
 
 - [Washing Machine & Dishwasher Delay Timer Calculator](https://jaqueslab.uk/delay-calculator/) Calculate the start or finish delay for your washing machine or dishwasher. Enter your off-peak electricity hours, programme length, and timer steps.
 - [Sleep Calculator – What Time Should I Go to Bed?](https://jaqueslab.uk/bedtime-calculator/) What time should you go to bed? Enter your wake-up time and how long you take to fall asleep to compare estimated bedtimes based on 90-minute sleep cycles.
+- [Free UK planning tools and calculators](https://jaqueslab.uk/tools/) Plan annual leave around UK bank holidays, set appliance delay timers, and work out your bedtime. Free browser tools with no account required.
+- [UK Annual Leave Maximiser – Bank Holiday Planner](https://jaqueslab.uk/annual-leave-maximiser/) Find the best days to book off around UK bank holidays. Compare two work patterns, use separate leave years, avoid school holidays, and export your calendar.
 
 ## Guides
 

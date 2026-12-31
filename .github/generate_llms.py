@@ -63,7 +63,7 @@ def section(route):
         return 'Guides'
     if route.startswith('/disney-world-planning-guide/') or route == '/recommendations':
         return 'Holiday planning'
-    if 'calculator' in route or route.startswith('/tools/'):
+    if 'calculator' in route or route.startswith('/tools/') or route == '/annual-leave-maximiser/':
         return 'Free tools'
     return 'More pages' if WHIMSY else 'Apps and support'
 
