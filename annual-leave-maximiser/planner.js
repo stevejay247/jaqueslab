@@ -87,6 +87,7 @@ el('school').onchange=()=>{
 };
 el('add').onclick=()=>addRange(value('school')==='any'?'avoid':'school');
 form.addEventListener('input',reset);
+el('goal').onchange=()=>{el('goalHint').hidden=value('goal')!=='bank';};
 for(const id of ['party','from','to'])el(id).onchange=sync;
 profile(0);profile(1);
 function person(p){
@@ -162,17 +163,34 @@ function render(){
   const bookings=people.map((p,i)=>days.filter(x=>selected.has(x.d)&&x.work[i]));
   const balances=people.map((p,i)=>interval(0,leaveYear(b,p)-leaveYear(a,p)).map(y=>{
     const used=bookings[i].filter(x=>x.year[i]===y).length;
-    return '<div><b>'+names[i]+' · '+format(day((leaveYear(a,p)+y)+'-'+p.renew))+'</b><br>'+used+' to request of '+p.limits[y]+' available · '+(p.limits[y]-used)+' left</div>';
+    return '<div><b>'+names[i]+' · '+format(day((leaveYear(a,p)+y)+'-'+p.renew))+'</b><br>'+used+' to request of '+p.limits[y]+' available<br><strong>'+(p.limits[y]-used)+(p.limits[y]-used===1?' day':' days')+' of leave left</strong></div>';
   }).join('')).join('');
   let html='<small>YOUR PLAN</small><h2 aria-live="polite">'+(ranges.length?selected.size+' days off'+(people.length===2?' together':'')+' across '+ranges.length+(ranges.length===1?' break':' breaks'):'No matching break')+'</h2>';
-  if(!ranges.length)html+='<p>Try more leave, a longer search period, or fewer restrictions. Check for required dates that are also excluded.</p>';
+  if(!ranges.length&&mode==='bank')html+='<p>There’s no eligible bank holiday break within these dates and balances. Check which holidays you get off, extend the search period, or choose “Most long weekends” for ordinary weekends.</p>';
+  else if(!ranges.length)html+='<p>Try more leave, a longer search period, or fewer restrictions. Check for required dates that are also excluded.</p>';
   else html+='<p>Days off include rest days inside each break. These dates are suggestions, pending approval.</p>';
+  if(mode==='bank'&&ranges.length){
+    const count=days.filter(x=>selected.has(x.d)&&x.saved.some(Boolean)).length;
+    html+='<p><b>'+count+(count===1?' bank holiday':' bank holidays')+' included</b> · Each date counts once, even if both people have it off.</p>';
+  }
   html+='<h3>Leave by year starting</h3><div class="balances">'+balances+'</div>';
   html+='<div class="calendar"><div class="inline month"><button id="prevMonth" aria-label="Previous month">←</button><h3 id="month"></h3><button id="nextMonth" aria-label="Next month">→</button></div><div id="dates"></div><div class="key inline"><span class="work">Work</span><span class="off">Rest</span><span class="book">Request leave</span><span class="holiday">Bank holiday</span><span class="blocked">Excluded</span></div><p class="hint">Outlined dates form your breaks. A dot marks a bank holiday for either calendar. Pick a date to see each person’s plan or find an alternative.</p><div id="action" aria-live="polite"></div></div>';
   if(ranges.length){
     html+='<div class="inline"><button class="btn" id="save">Download breaks (.ics)</button>'+people.map((_,i)=>'<button class="quiet" data-person="'+i+'">'+names[i]+' · Leave dates (.ics)</button>').join('')+'</div><h3 class="listTitle">Dates to request</h3>';
     for(const [s,e] of ranges){
       html+='<div class="break"><b>'+label(s,e)+' · '+(e-s+1)+' days</b>';
+      const holidays=days.filter(x=>x.d>=s&&x.d<=e&&x.saved.some(Boolean));
+      for(const x of holidays){
+        const titles=new Set(),who=[];
+        x.saved.forEach((saved,i)=>{
+          if(saved){titles.add(people[i].events.get(x.d));who.push(names[i]);}
+        });
+        // Holiday titles come from the public feed and are rendered as plain text.
+        const title=document.createElement('strong');
+        title.textContent=[...titles].join(' / ');
+        html+='<p class="hint">Bank holiday · '+title.outerHTML+' · '+format(x.d)+(people.length===2?' · '+who.join(' and '):'')+'</p>';
+      }
+      if(mode==='bank'&&!holidays.length)html+='<p class="hint">Included because you requested these dates.</p>';
       bookings.forEach((list,i)=>{
         const dates=list.filter(x=>x.d>=s&&x.d<=e);
         html+='<p>'+names[i]+' ('+dates.length+') · '+(dates.map(x=>format(x.d,{weekday:'short',day:'numeric',month:'short'})).join(', ')||'No leave needed')+'</p>';

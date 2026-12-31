@@ -10,9 +10,12 @@ function leaveYear(d,p){
 function makeDays(start,end,people,avoid,required){
   return Array.from({length:end-start+1},(_,i)=>{
     const d=start+i;
-    const work=people.map(p=>p.pattern[cycle(d,p)]==='1' && !p.holidays.has(d));
+    const scheduled=people.map(p=>p.pattern[cycle(d,p)]==='1');
+    const work=people.map((p,i)=>scheduled[i] && !p.holidays.has(d));
+    // Only credit a holiday when it replaces a scheduled shift.
+    const saved=people.map((p,i)=>scheduled[i] && p.holidays.has(d));
     const year=people.map(p=>leaveYear(d,p)-leaveYear(start,p));
-    return {d,work,year,busy:work.some(Boolean),blocked:avoid.has(d),must:required.has(d)};
+    return {d,work,saved,year,busy:work.some(Boolean),blocked:avoid.has(d),must:required.has(d)};
   });
 }
 function budget(d,p){return d.year.map((y,i)=>p[i].limits[y]);}
@@ -56,17 +59,24 @@ function optimise(days,people,mode){
   for(let i=0;i<n;i++){
     if(!states[i].size)continue;
     const choices=[];
-    let paid=0,sat=false,forced=false;
+    let paid=0,sat=false,forced=false,bankDays=0,optional=false;
     for(let j=i;j<n&&!days[j].blocked;j++){
       const x=days[j],next=days[j+1];
       paid+=sum(x.work);forced ||= x.must;
+      if(x.saved.some(Boolean))bankDays++;
+      if(x.busy&&!x.must)optional=true;
       if(weekday(x.d)===6&&j>i)sat=true;
       if(next&&!next.blocked&&!next.busy)continue;
       if(next?.must)continue;
       const len=j-i+1,weekend=sat&&len>=3;
       if(!forced && (!paid||len<3||(mode==='weekends'&&!weekend)))continue;
-      // Score in priority order: breaks (weekend mode), time off, then lower leave cost.
-      const score=(mode==='weekends'&&weekend?1000000:0)+len*1000-paid;
+      // A required date can stand alone, but never pad it with unrelated leave.
+      if(mode==='bank'&&!bankDays&&(!forced||optional))continue;
+      // A year has at most 366 dates and 732 person-days. Prefer holiday coverage,
+      // then total time off, lower leave cost and, for ties, more even breaks.
+      const score=mode==='bank'
+        ? (bankDays*1000000+len*1000-paid)*1000000-paid*paid
+        : (mode==='weekends'&&weekend?1000000:0)+len*1000-paid;
       choices.push({j,score,range:[days[i].d,x.d]});
     }
     let skip=i;
