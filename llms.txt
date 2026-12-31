@@ -1,0 +1,41 @@
+# JaquesLab
+
+> JaquesLab publishes independent apps, free web calculators, and practical guides for everyday tasks.
+
+The calculators run in the browser. NightRate helps you work out a delay setting. You set the timer on your appliance yourself.
+
+## Start here
+
+- [Independent apps and free calculators](https://jaqueslab.uk/)
+
+## Apps and support
+
+- [NightRate – Off-peak electricity timer](https://jaqueslab.uk/nightrate/) Find the right delay for your appliance so the programme fits your cheaper electricity hours.
+- [SleepWindow – Bedtime planner](https://jaqueslab.uk/sleepwindow/) Set your alarm time and compare three bedtimes, including time to fall asleep.
+- [Prize Ledger – Competition tracker](https://jaqueslab.uk/prize-ledger/) Log your competition entries, check what you’ve entered, and keep a running total of your wins.
+- [WhimsyTrip – Disney trip planner](https://jaqueslab.uk/whimsytrip/) Plan park days, track your budget, and share your itinerary with the family.
+- [UseYear support](https://jaqueslab.uk/useyear/) Track Disney Vacation Club points on iPhone and iPad. Includes contract setup and banking guidance.
+
+## Free tools
+
+- [Washing Machine & Dishwasher Delay Timer Calculator](https://jaqueslab.uk/delay-calculator/) Calculate the start or finish delay for your washing machine or dishwasher. Enter your off-peak electricity hours, programme length, and timer steps.
+- [Sleep Calculator – What Time Should I Go to Bed?](https://jaqueslab.uk/bedtime-calculator/) What time should you go to bed? Enter your wake-up time and how long you take to fall asleep to compare estimated bedtimes based on 90-minute sleep cycles.
+
+## Guides
+
+- [Practical guides](https://jaqueslab.uk/guides/)
+- [How to set a delay timer for off-peak electricity](https://jaqueslab.uk/guides/off-peak-delay-timer/) “Starts in” measures the time until the programme begins. “Finishes in” includes the programme itself. Check the manual before setting the delay.
+- [What time should I go to bed if I wake up at 7 am?](https://jaqueslab.uk/guides/bedtime-for-7am/) For eight hours of sleep and 15 minutes to fall asleep, aim to get into bed at 22:45. If you need half an hour to drift off, move that to 22:30.
+- [How to track competition entries and avoid duplicates](https://jaqueslab.uk/guides/track-competition-entries/) Use the organiser, prize, entry channel, and date. For example, “Local radio, weekend in York, website, 8 June”. Save the link and the entry rule in your notes.
+
+## UK App Store
+
+- [NightRate](https://apps.apple.com/gb/app/nightrate-off-peak-timer/id6762389753)
+- [Prize Ledger](https://apps.apple.com/gb/app/prize-ledger/id6775062241)
+- [SleepWindow](https://apps.apple.com/gb/app/sleepwindow/id6763144727)
+- [WhimsyTrip](https://apps.apple.com/gb/app/whimsytrip/id6779564510)
+
+## Contact and privacy
+
+- [UseYear privacy policy](https://jaqueslab.uk/useyear/privacy/)
+- [Privacy policy](https://jaqueslab.uk/privacy)
