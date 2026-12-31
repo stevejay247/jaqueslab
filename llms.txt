@@ -20,10 +20,11 @@ The calculators run in the browser. NightRate helps you work out a delay setting
 
 - [Washing Machine & Dishwasher Delay Timer Calculator](https://jaqueslab.uk/delay-calculator/) Calculate the start or finish delay for your washing machine or dishwasher. Enter your off-peak electricity hours, programme length, and timer steps.
 - [Sleep Calculator – What Time Should I Go to Bed?](https://jaqueslab.uk/bedtime-calculator/) What time should you go to bed? Enter your wake-up time and how long you take to fall asleep to compare estimated bedtimes based on 90-minute sleep cycles.
-- [Free UK planning tools and calculators](https://jaqueslab.uk/tools/) Compare pension contributions and take-home pay, plan annual leave, find weekends off, set appliance timers, and work out your bedtime. Free browser tools with no account required.
+- [Free UK planning tools and calculators](https://jaqueslab.uk/tools/) Compare wash costs and pension contributions, plan annual leave, find weekends off, set appliance timers, and work out your bedtime. Free browser tools with no account required.
 - [UK Annual Leave Maximiser – Bank Holiday Planner](https://jaqueslab.uk/annual-leave-maximiser/) Find the best days to book off around UK bank holidays. Compare two work patterns, use separate leave years, avoid school holidays, and export your calendar.
 - [Shift Worker Weekends Off Calculator](https://jaqueslab.uk/weekends-off-calculator/) Count free weekends on a 4 on, 4 off or custom shift pattern. Check overnight shifts, compare two rotas, and download shared weekends to your calendar.
 - [Pension Salary Sacrifice Calculator UK 2026/27](https://jaqueslab.uk/pension-salary-sacrifice-calculator/) Compare monthly take-home pay before and after a pension increase, or set a budget. Includes Scottish tax, student loans, employer matching, and the 2029 NI cap.
+- [Eco vs Quick Wash Cost Calculator UK](https://jaqueslab.uk/eco-vs-quick-wash-calculator/) Compare Eco and Quick Wash costs for your washing machine or dishwasher. Check load sizes, off-peak electricity, metered water, and savings per week and year.
 
 ## Guides
 

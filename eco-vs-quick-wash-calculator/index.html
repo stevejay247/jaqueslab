@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eco vs Quick Wash Cost Calculator UK | JaquesLab</title>
+<meta name="description" content="Compare Eco and Quick Wash costs for your washing machine or dishwasher. Check load sizes, off-peak electricity, metered water, and savings per week and year.">
+<link rel="canonical" href="https://jaqueslab.uk/eco-vs-quick-wash-calculator/">
+<link rel="icon" href="/assets/mark.svg">
+<meta property="og:site_name" content="JaquesLab">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Eco vs Quick Wash Cost Calculator UK">
+<meta property="og:description" content="Compare Eco and Quick Wash costs for your washing machine or dishwasher. Check load sizes, off-peak electricity, metered water, and savings per week and year.">
+<meta property="og:url" content="https://jaqueslab.uk/eco-vs-quick-wash-calculator/">
+<meta property="og:image" content="https://jaqueslab.uk/assets/eco-vs-quick-wash-calculator.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Eco vs Quick Wash Cost Calculator UK",
+      "url": "https://jaqueslab.uk/eco-vs-quick-wash-calculator/",
+      "description": "Compare Eco and Quick Wash costs for your washing machine or dishwasher. Check load sizes, off-peak electricity, metered water, and savings per week and year.",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@type": "Organization",
+        "name": "JaquesLab",
+        "url": "https://jaqueslab.uk/"
+      },
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "JaquesLab",
+          "item": "https://jaqueslab.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://jaqueslab.uk/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Eco vs Quick Wash Cost Calculator UK",
+          "item": "https://jaqueslab.uk/eco-vs-quick-wash-calculator/"
+        }
+      ]
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/eco-vs-quick-wash-calculator/style.css">
+<script defer src="/site.js"></script><script defer src="costs.js"></script><script defer src="view.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="/"><img src="/assets/mark.svg" alt="">JaquesLab</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="/#apps">Apps</a><a href="/tools/" aria-current="page">Tools</a><a href="/guides/">Guides</a><a class="contact" href="mailto:hello@jaqueslab.uk">Get in touch ↗</a></nav></div></header><main class="wrap wash">
+<div class="crumb"><a href="/">JaquesLab</a> / <a href="/tools/">Tools</a> / Wash costs</div>
+<h1>Eco vs Quick Wash <em>Cost Calculator</em></h1>
+<p class="intro">Which wash costs less on your tariff? Compare the price per cycle, then see how much you’d spend each week and year for the same amount of washing.</p>
+<noscript>Turn on JavaScript to compare costs. You can still read the worked example below.</noscript>
+<form id="wash">
+<div class="top"><label>Appliance<select id="appliance"><option value="laundry">Washing machine</option><option value="dishes">Dishwasher</option></select></label>
+<button type="button" class="quiet" id="example">Try an example</button></div>
+<p class="hint" id="demo" hidden>Illustrative figures loaded. Replace them with your own appliance data and rates.</p>
+<h2>1. Your electricity tariff</h2>
+<div class="two"><label>Tariff type<select id="tariff"><option value="single">One electricity rate</option><option value="dual">Peak and off-peak rates</option></select></label>
+<label><span id="rateLabel">Electricity (p/kWh)</span><input type="number" id="high" required step="any" min="0" max="1000" placeholder="e.g. 25"></label></div>
+<div class="three" id="rates" hidden>
+<label>Off-peak (p/kWh)<input type="number" id="low" required step="any" min="0" max="1000" placeholder="e.g. 10"></label>
+<label>Off-peak starts<input type="time" id="open" required></label>
+<label>Off-peak ends<input type="time" id="close" required></label></div>
+<label class="check"><input type="checkbox" id="meter"> Include metered water and sewerage</label>
+<label id="waterWrap" hidden>Combined variable charge (£ per m³)<input type="number" id="water" min="0" max="100" step="any" required placeholder="e.g. 4.50"><span class="hint">Use the effective charge for 1,000 litres. Exclude standing charges.</span></label>
+<h2>2. Compare your programmes</h2>
+<p id="help" class="hint">Use your manual or measured kWh for each programme. The appliance label usually gives Eco energy per 100 cycles. Choose the unit that matches your figure.</p>
+<label class="check"><input type="checkbox" id="capacity"> Work out cycle counts from load sizes</label>
+<div id="batch" class="two" hidden><label><span id="batchLabel">Laundry per batch (kg)</span><input id="quantity" type="number" required min="0.1" step="any" max="1000"></label><label>Batches per week<input id="times" type="number" min="1" max="100" required value="1"></label></div>
+<div class="two cards">
+<fieldset><legend>Eco</legend>
+<div class="two"><label>Energy (kWh)<input type="number" id="ecoEnergy" min="0.001" max="5000" step="any" required placeholder="e.g. 0.70"></label>
+<label>Energy unit<select id="ecoUnit"><option value="1">Per cycle</option><option value="100">Per 100 cycles</option></select></label></div>
+<span class="hint" id="ecoReading"></span>
+<label id="ecoWeekly">Cycles per week<input type="number" id="ecoRuns" min="1" max="100" required value="4"></label>
+<label id="ecoLoad" hidden><span id="ecoSizeLabel"></span><input type="number" id="ecoSize" min="0.1" max="100" step="any" required></label>
+<span class="hint" id="ecoCount"></span>
+<label id="ecoWater" hidden>Litres per cycle<input type="number" id="ecoLitres" min="0" max="500" step="any" required></label>
+<div id="ecoSchedule" hidden>
+<label>Start time<input type="time" id="ecoStart" required></label>
+<label>Minutes per cycle<input type="number" id="ecoMinutes" min="1" max="1440" required></label>
+<label id="ecoMeasured" hidden><span id="ecoMeasureLabel"></span><input type="number" id="ecoSplit" min="0" step="any" placeholder="Leave blank if unknown"></label>
+</div></fieldset>
+<fieldset><legend>Quick Wash</legend>
+<div class="two"><label>Energy (kWh)<input type="number" id="quickEnergy" min="0.001" max="5000" step="any" required placeholder="e.g. 0.45"></label>
+<label>Energy unit<select id="quickUnit"><option value="1">Per cycle</option><option value="100">Per 100 cycles</option></select></label></div>
+<span class="hint" id="quickReading"></span>
+<label id="quickWeekly">Cycles per week<input type="number" id="quickRuns" min="1" max="100" required value="4"></label>
+<label id="quickLoad" hidden><span id="quickSizeLabel"></span><input type="number" id="quickSize" min="0.1" max="100" step="any" required></label>
+<span class="hint" id="quickCount"></span>
+<label id="quickWater" hidden>Litres per cycle<input type="number" id="quickLitres" min="0" max="500" step="any" required></label>
+<div id="quickSchedule" hidden>
+<label>Start time<input type="time" id="quickStart" required></label>
+<label>Minutes per cycle<input type="number" id="quickMinutes" min="1" max="1440" required></label>
+<label id="quickMeasured" hidden><span id="quickMeasureLabel"></span><input type="number" id="quickSplit" min="0" step="any" placeholder="Leave blank if unknown"></label>
+</div></fieldset>
+</div>
+<p id="timing" class="hint" hidden>Every repeat starts at the same time of day. Multiple cycles in one batch run back to back. Leave off-peak kWh blank for mixed cycles to see a range.</p>
+<p id="error" tabindex="-1" role="alert"></p>
+<div class="buttons"><button class="btn" type="submit">Compare wash costs →</button><button class="quiet" type="button" id="clear">Clear figures</button></div>
+<p class="hint">The calculation runs in your browser. Your figures aren’t saved by JaquesLab.</p>
+</form>
+<section id="results" hidden tabindex="-1" aria-label="Wash cost comparison"></section>
+<article class="narrow calculator">
+<h2>Is Eco cheaper than Quick Wash?</h2>
+<p>Programme length alone won’t tell you. Compare the energy used for a full cycle, your electricity rate, and how many cycles you need. A shorter wash can cost more if it uses more electricity or takes a smaller load.</p>
+<div class="example"><h3>One load or two?</h3><p>Suppose a 6 kg Eco wash uses 0.70 kWh. A 3 kg Quick wash uses 0.45 kWh. At 25p per kWh, one Eco cycle costs 17.5p and one Quick cycle costs 11.25p.</p><p>For 6 kg of laundry, you’d need two Quick cycles costing 22.5p. Eco saves 5p per batch, or £10.40 over 52 weeks at four batches a week. These example figures exclude water.</p></div>
+<h2>Where do I find the right energy figures?</h2>
+<p>Look for kWh in the programme table in your manual or check measured energy use. If the energy label says 52 kWh per 100 cycles, enter 52 and choose “Per 100 cycles”. This gives 0.52 kWh per cycle. Use a separate figure for Quick Wash. See the <a href="https://energysavingtrust.org.uk/advice/home-appliances/">Energy Saving Trust’s guide to appliance labels</a>.</p>
+<details><summary>Can I compare dishwasher Eco and Quick programmes?</summary><p>Yes. Choose Dishwasher and use place settings instead of kilograms for capacity. Compare cycles suitable for the same dishes and level of soiling. Check whether the programme includes drying. The <a href="https://www.bosch-home.co.uk/en/c/spotlight/bltcbe62b909ad2bf31/customer-service/get-support/dishwashers/eco-mode">Bosch guide to Eco mode</a> explains why a longer programme can save energy.</p></details>
+<details><summary>What if the wash crosses my cheap electricity hours?</summary><p>Choose two rates and enter one daily off-peak window, including windows crossing midnight. A mixed cycle can use more electricity during heating than rinsing. Without measured off-peak kWh, the range uses the two possible extremes. Check actual times if your programme adjusts automatically or the clocks change.</p><p>Only run appliances while you’re home and awake. Follow your appliance instructions and <a href="https://www.london-fire.gov.uk/incidents/2022/february/flat-fire-pinner/">London Fire Brigade guidance</a>.</p></details>
+<details><summary>Does this include my water bill?</summary><p>Tick the water option and enter litres per cycle for each programme. Multiply litres by your combined variable water and wastewater charge per cubic metre and divide by 1,000 for the cost in pounds. Leave it off if your bill is unmetered.</p></details>
+<details><summary>How are weekly and yearly costs calculated?</summary><p>Enter typical weekly runs, or set the same batch size for both programmes. We round each batch up to whole cycles and assume each cycle uses the stated energy and water, even for a partial load. We multiply weekly costs by 52 before rounding. Detergent, maintenance, and fixed tariff charges are excluded.</p></details>
+<a class="row" href="/delay-calculator/">Calculate your appliance delay <span>→</span></a>
+<a class="row" href="/nightrate/">Explore NightRate <span>→</span></a>
+<a class="row" href="/tools/">All free tools <span>→</span></a>
+</article>
+<aside class="end-banner" aria-label="Advertisements">
+  <span>Advertisements</span>
+  <ins class="adsbygoogle" data-ad-client="ca-pub-5873316414022120" data-ad-slot="6611913178"></ins>
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5873316414022120" onerror="this.parentElement.hidden=true"></script>
+  <script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside></main><footer><div class="wrap bar"><a class="brand" href="/"><img src="/assets/mark.svg" alt="">JaquesLab</a><a href="mailto:hello@jaqueslab.uk">hello@jaqueslab.uk</a><a href="/privacy.html">Privacy policy</a><small>© 2026 Jaques Lab</small></div></footer></body></html>
