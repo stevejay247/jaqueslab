@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://jaqueslab.uk; style-src https://jaqueslab.uk; form-action 'none'; base-uri 'none'">
+<title>Private pension calculation | JaquesLab</title>
+<link rel="stylesheet" href="panel.css">
+<script defer src="payroll.js"></script><script defer src="panel.js"></script>
+</head><body>
+<main>
+<form autocomplete="off" id="calc">
+<fieldset class="modes"><legend>What would you like to work out?</legend>
+<label><input type="radio" name="mode" value="change" checked><span>Change my contribution</span></label>
+<label><input type="radio" name="mode" value="budget"><span>Set a take-home budget</span></label></fieldset>
+<div class="pair">
+<label>Annual salary before sacrifice (£)<input id="salary" type="number" min="1" max="1000000" step="0.01" placeholder="e.g. 40000" required></label>
+<label>Income Tax region<select id="region"><option value="uk">England, Wales or Northern Ireland</option><option value="scotland">Scotland</option></select></label>
+<label>Paid hours per week<input id="hours" type="number" min="0.01" max="168" step="0.01" required value="37.5"></label>
+<label>Contributions entered as<select id="unit"><option value="rate">% of pensionable pay</option><option value="cash">£ per month</option></select></label>
+<label><span id="currentLabel">Current sacrifice (%)</span><input id="current" type="number" min="0" step="0.01" max="100" value="0" required></label>
+<label id="proposal"><span id="newLabel">Proposed sacrifice (%)</span><input id="proposed" type="number" min="0" max="100" step="0.01" required placeholder="e.g. 8"></label>
+<label id="budgetWrap" hidden>Maximum monthly pay drop (£)<input id="budget" type="number" min="0" max="100000" step="0.01" value="100" required disabled></label>
+</div>
+<div id="settings" hidden><label>Payroll increment<select id="step"></select></label>
+<p>We test the available increments from zero and keep the largest increase within your budget and the estimated wage limit.</p></div>
+<p id="hint">Enter the full current and proposed amounts, excluding employer contributions. Set the current value to zero if starting salary sacrifice.</p>
+<details open><summary>Employer contributions and pay basis</summary>
+<div class="pair">
+<label>Pensionable pay<select id="basis"><option value="full">Full pre-sacrifice salary</option><option value="qualifying">Qualifying earnings</option><option value="custom">Other annual pay basis</option></select></label>
+<label id="custom" hidden>Annual pensionable pay (£)<input id="pensionable" type="number" min="1" max="1000000" step="0.01" required disabled></label>
+<label>Fixed employer contribution (%)<input id="fixed" type="number" min="0" max="100" step="0.01" value="0" required></label>
+<label>Extra employer match (%)<input id="match" type="number" min="0" max="500" step="0.01" value="0" required></label>
+<label>Match up to your first (%)<input id="matchLimit" type="number" min="0" max="100" step="0.01" value="0" required></label>
+<label>Employer NI saving passed on (%)<input id="share" type="number" min="0" max="100" step="0.01" value="0" required></label>
+</div>
+<p>If your employer matches £1 for every £1 up to 5% of pay, enter 100 for the match and 5 for the limit. Enter fixed contributions separately to avoid double counting. Leave NI sharing at zero unless your employer offers it.</p>
+</details>
+<div class="pair">
+<label>Student loan<select id="plan"><option value="">None</option><option value="1">Plan 1</option><option value="2">Plan 2</option><option value="4">Plan 4</option><option value="5">Plan 5</option></select></label>
+<label>Postgraduate loan<select id="pg"><option value="no">No</option><option value="yes">Yes</option></select></label>
+</div>
+<p>For regular monthly pay, age 21 to State Pension age, standard Personal Allowance, and category A NI. We check an estimated £12.71 hourly floor. Your employer must confirm your actual limit.</p>
+<div id="error" role="alert" tabindex="-1"></div>
+<div class="buttons"><button id="calculate">Compare take-home pay →</button><button type="button" class="quiet" id="clearFigures">Clear figures</button></div>
+</form>
+<section id="answer" aria-label="Estimated pay and pension" tabindex="-1" hidden></section>
+</main></body></html>

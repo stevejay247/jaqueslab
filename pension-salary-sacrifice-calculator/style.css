@@ -1,0 +1,16 @@
+.pension{max-width:950px;padding:42px 0 64px}
+.crumb{font-size:15px;color:#27634c}
+.crumb a{text-decoration:underline}
+.pension h1{font-size:clamp(37px,5vw,60px);text-wrap:balance}
+.intro{max-width:760px;font-size:19px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.tags span{border-radius:24px;background:#e2f4e9;color:#13553e;padding:6px 13px;font-weight:650;font-size:14px}
+#pension-panel{display:block;width:100%;border:0}
+.pension article{padding:10px 0 0}
+.pension details p{font-size:16px}
+#nav [aria-current]{color:var(--green);text-decoration:underline;text-underline-offset:6px}
+@media(max-width:620px){
+.pension{width:94%;padding-top:24px}
+.pension h1 em{display:block;width:fit-content;margin:3px 0 8px}
+.intro{font-size:17px}
+}
