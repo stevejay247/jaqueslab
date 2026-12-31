@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotary Washing Line Size Calculator UK | Turning Circle | JaquesLab</title>
+<meta name="description" content="Will a 40 m or 50 m rotary washing line fit? Draw your garden, allow for obstacles and hanging space, and compare six airers by turning diameter.">
+<link rel="canonical" href="https://jaqueslab.uk/rotary-washing-line-size-calculator/">
+<link rel="icon" href="/assets/mark.svg">
+<meta property="og:site_name" content="JaquesLab">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Rotary Washing Line Size Calculator UK | Turning Circle">
+<meta property="og:description" content="Will a 40 m or 50 m rotary washing line fit? Draw your garden, allow for obstacles and hanging space, and compare six airers by turning diameter.">
+<meta property="og:url" content="https://jaqueslab.uk/rotary-washing-line-size-calculator/">
+<meta property="og:image" content="https://jaqueslab.uk/assets/rotary-washing-line-size-calculator.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Rotary Washing Line Size Calculator UK | Turning Circle",
+      "url": "https://jaqueslab.uk/rotary-washing-line-size-calculator/",
+      "description": "Will a 40 m or 50 m rotary washing line fit? Draw your garden, allow for obstacles and hanging space, and compare six airers by turning diameter.",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@type": "Organization",
+        "name": "JaquesLab",
+        "url": "https://jaqueslab.uk/"
+      },
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "JaquesLab",
+          "item": "https://jaqueslab.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://jaqueslab.uk/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rotary Washing Line Size Calculator UK | Turning Circle",
+          "item": "https://jaqueslab.uk/rotary-washing-line-size-calculator/"
+        }
+      ]
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/rotary-washing-line-size-calculator/style.css">
+<script defer src="/site.js"></script><script defer src="garden.js"></script><script defer src="view.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="/"><img src="/assets/mark.svg" alt="">JaquesLab</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="/#apps">Apps</a><a href="/tools/" aria-current="page">Tools</a><a href="/guides/">Guides</a><a class="contact" href="mailto:hello@jaqueslab.uk">Get in touch ↗</a></nav></div></header><main class="wrap calculator">
+<div class="crumb"><a href="/">JaquesLab</a> / <a href="/tools/">Tools</a> / Outdoor drying</div>
+<h1>Rotary Washing Line <em>Size Calculator</em></h1>
+<p>Will a 40 m or 50 m rotary washing line fit in your garden? Check the turning circle, allow space for hanging laundry, and compare six airers on a scale plan.</p>
+<noscript>Enable JavaScript to draw your garden. The model dimensions and worked example are below.</noscript>
+<div class="layout">
+<form id="settings" autocomplete="off">
+<h2>Your garden</h2>
+<p>Measure the clear area between fences or walls. Use metres throughout, so 50 cm is 0.5 m.</p>
+<div class="fields"><label>Width (m)<input id="width" value="5"></label><label>Depth (m)<input id="depth" value="4.5"></label></div>
+<label>Socket position<select id="position"><option value="best">Find the most space</option><option value="centre">Centre of the garden</option><option value="fixed">Use my socket position</option></select></label>
+<div id="socket" class="fields" hidden><label>From left (m)<input id="sx" value="2.5"></label><label>From top (m)<input id="sy" value="2.25"></label></div>
+<h3>Obstacles</h3>
+<p>Add sheds, trees, or walls inside the garden. Measure to the top-left corner of each obstacle’s footprint on the plan.</p>
+<div id="blocks"></div>
+<button type="button" class="quiet" id="add">+ Add obstacle</button>
+<h3>Your rotary airer</h3>
+<label>Model<select id="model"></select></label>
+<label id="own" hidden>Turning diameter (m)<input id="diameter" value="2.5"></label>
+<h3>Space around the airer</h3>
+<label>Room to stand and reach (m)<input id="standing" value="0.6"></label>
+<p>Allow space to peg out and collect washing, including room for your basket or a mobility aid.</p>
+<label>Extra space for washing blowing out (m)<input id="wind" value="0.3"></label>
+<p>We add both distances on every side. The 60 cm and 30 cm examples are adjustable. Allow more for large sheets or an exposed garden. Follow the maker’s instructions in windy weather.</p>
+<div class="buttons"><button class="btn">View plan ↓</button><button type="reset" class="quiet">Reset</button></div>
+</form>
+<div id="result" tabindex="-1">
+<div id="headline" aria-live="polite"></div>
+<div id="plan" hidden>
+<div id="graphic"></div>
+<div class="key"><span>Turning circle</span><span>Wind allowance</span><span>Standing space</span><span>Obstacle</span></div>
+<p id="location"></p>
+<p>Tap the garden to move the socket, or enter its position in the form.</p>
+<div class="buttons"><button id="optimise" class="quiet">Find the most space</button><button id="print" class="quiet">Print plan</button></div>
+</div></div></div>
+<div id="compare" hidden>
+<h2>Which rotary washing lines fit?</h2>
+<p>Compare models at this socket position with the clearance you chose. Select a model to see it on the plan.</p>
+<div id="choices"></div>
+</div>
+<article class="narrow">
+<h2>How much space does a rotary washing line need?</h2>
+<p>Use the diameter of the circle traced by the arm tips as they turn. The 40 m or 50 m on the box describes the total drying line. Two airers with the same line length can need different amounts of space.</p>
+<div class="example"><p><strong>Example for a 4.5 m wide space</strong></p><p>With the pole in the middle and 60 cm to stand plus 30 cm for laundry movement on each side, the largest turning diameter is 4.5 − 0.9 − 0.9 = <strong>2.7 m</strong>. Assuming there’s at least as much depth and no obstacles, the 2.61 m Argos Home 50 m fits. The 2.95 m Brabantia Topspinner turns but leaves less than 90 cm each side.</p></div>
+<h2>Rotary washing line turning circles</h2>
+<p>Check the exact model and version before buying. These links open the manufacturer’s or retailer’s specifications.</p>
+<table><thead><tr><th>Model and drying length</th><th>Diameter</th></tr></thead><tbody>
+<tr><td><a href="https://minky.com/products/minky-easy-breeze-3-arm-rotary-airer">Minky Easy Breeze 35 m (3 arms)</a></td><td>2.19 m</td></tr>
+<tr><td><a href="https://www.argos.co.uk/product/4527424">Argos Home 40 m (3 arms)</a></td><td>2.50 m</td></tr>
+<tr><td><a href="https://minky.com/products/minky-45m-4-arm-easy-breeze-rotary-airer">Minky Easy Breeze 45 m (4 arms)</a></td><td>2.44 m</td></tr>
+<tr><td><a href="https://www.argos.co.uk/product/4337054">Argos Home 50 m (4 arms)</a></td><td>2.61 m</td></tr>
+<tr><td><a href="https://www.argos.co.uk/product/8215938">Brabantia Topspinner 50 m</a></td><td>2.95 m</td></tr>
+<tr><td><a href="https://minky.com/products/minky-rotalift-60m-4-arm-rotary-airer">Minky RoTaLift 60 m</a></td><td>3.10 m</td></tr>
+</tbody></table>
+<details><summary>How much room should I leave for hanging washing and wind?</summary><p>Stand with your basket as if you were reaching up to peg a sheet, then measure how much space you use. Add a separate allowance for laundry moving beyond the arms. We reserve both around the full circle so you can reach all sides. Wind movement depends on the item and conditions. This plan can’t predict gusts or assess wind safety.</p></details>
+<details><summary>How do I measure an existing rotary airer?</summary><p>Measure horizontally from the centre of the pole to the furthest arm tip when fully open. Double that distance for the turning diameter. This works for three or four arms. Choose “Enter my own diameter” to check it.</p></details>
+<details><summary>How does the calculator find the best position?</summary><p>For each possible socket it checks the shortest distance to a boundary or obstacle, including diagonal distances to corners. It subtracts your extra clearance and doubles what’s left. The automatic search uses centimetre steps and favours a central position when there’s a tie. The reported diameter rounds down to the nearest centimetre.</p></details>
+<details><summary>What if my garden is L-shaped?</summary><p>Enter the full rectangle, then mark the missing corner as an excluded area. For irregular obstacles, draw a rectangle large enough to cover the whole obstruction, including any overhang.</p></details>
+<details><summary>Does the plan show where to install a ground spike?</summary><p>It checks horizontal space only. Check overhead obstructions, ground conditions, buried services, and your model’s installation instructions separately before doing any work.</p></details>
+<a class="row" href="/duvet-washing-machine-calculator/">Will your duvet fit in your washing machine? <span>→</span></a>
+<a class="row" href="/eco-vs-quick-wash-calculator/">Compare Eco and Quick Wash costs <span>→</span></a>
+<a class="row" href="/tools/">All free tools <span>→</span></a>
+</article>
+<aside class="end-banner" aria-label="Advertisements">
+  <span>Advertisements</span>
+  <ins class="adsbygoogle" data-ad-client="ca-pub-5873316414022120" data-ad-slot="6611913178"></ins>
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5873316414022120" onerror="this.parentElement.hidden=true"></script>
+  <script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside></main><footer><div class="wrap bar"><a class="brand" href="/"><img src="/assets/mark.svg" alt="">JaquesLab</a><a href="mailto:hello@jaqueslab.uk">hello@jaqueslab.uk</a><a href="/privacy.html">Privacy policy</a><small>© 2026 Jaques Lab</small></div></footer></body></html>

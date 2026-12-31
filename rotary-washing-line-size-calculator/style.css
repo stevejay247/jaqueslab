@@ -1,0 +1,35 @@
+[hidden]{display:none!important}
+main.calculator{padding-top:36px}
+.layout,.fields,.numbers,#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.layout{margin-top:30px;grid-template-columns:minmax(340px,4fr) minmax(0,5fr);gap:24px}
+.fields{align-items:end;gap:12px}
+form,#result{padding:clamp(16px,2.2vw,32px);border-radius:26px;background:#e5f4eb}
+#result{background:#f4f0e6;scroll-margin:16px}
+.layout h2{margin:5px 0 14px}
+.layout h3{font-size:21px;margin-top:24px}
+.layout p,#headline small{font-size:15px;margin:10px 0}
+label{display:block;margin-top:12px}
+fieldset{margin:12px 0;padding:12px;border:1px solid #a9c6ba;border-radius:16px;min-width:0}
+fieldset button,.buttons{margin-top:16px}
+.numbers{gap:8px}
+.numbers div{background:white;padding:12px;border-radius:14px;font-size:14px}
+.numbers b{display:block;font-size:clamp(20px,2vw,28px);color:var(--green)}
+#garden{display:block;width:100%;height:clamp(240px,28vw,380px);cursor:crosshair;background:white;border-radius:16px;margin:12px auto}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:14px}
+.key span:before{content:"";display:inline-block;width:16px;border-top:3px solid #00694f;margin:0 4px 3px 0}
+.key span:nth-child(2):before{border-top:3px dashed #975f05}
+.key span:last-child:before{border-top:7px solid #a16b4c}
+.choice{display:grid;gap:3px;background:#f1f4ef;color:var(--ink);text-align:left;border:2px solid transparent;border-radius:18px;padding:16px}
+.choice:hover,.choice[aria-pressed=true]{border-color:var(--green);background:#e4f6ed}
+.choice span{font-size:15px}
+.choice strong,article a:not(.row){color:var(--green)}
+.tight strong{color:#895000}.blocked strong{color:#a53119}
+article a:not(.row){text-decoration:underline}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{border-bottom:1px solid var(--line);padding:10px}
+td:last-child{white-space:nowrap}
+input:user-invalid{outline:2px solid #ae4023}
+@media(max-width:850px){.layout,#choices{grid-template-columns:100%}#garden{height:310px}}
+@media(max-width:480px){select,input{padding:8px}.buttons{gap:8px}.quiet{padding:10px 12px}.fields{gap:8px}}
+@media print{header,footer,aside.end-banner,article,form,.buttons,.crumb,main>p,#compare p{display:none!important}.layout{display:block}#garden{height:250px}.choice{break-inside:avoid}#choices{grid-template-columns:1fr 1fr}}
+.key span:nth-child(3):before{border-top:3px dashed #315a92}
