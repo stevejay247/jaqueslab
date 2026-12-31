@@ -75,6 +75,7 @@ function show(o){
   html+='<p>Income Tax saved <b>'+money(a.tax-b.tax)+'</b> and employee NI saved <b>'+money(a.ni-b.ni)+'</b> per month. Combined annual saving <b>'+money(12*(a.tax-b.tax+a.ni-b.ni))+'</b>.</p>';
   if(o.pg||o.plan)html+='<p>Monthly loan deductions fall by '+money(a.student+a.postgrad-b.student-b.postgrad)+'. Lower repayments may extend repayment time and are excluded from tax savings.</p>';
   if(b.pension*12>60000||o.salary>200000)html+='<p class="alert">Check your annual allowance before changing contributions. This estimate excludes pension tax charges, tapering, and carry-forward.</p>';
+  html+='<p class="disclaimer"><strong>These figures are a guide only and do not constitute financial advice.</strong> Check the final figures with your HR team before changing your pension contributions.</p>';
   const row=(title,k,key=false)=>[title,[money(a[k]),money(b[k]),delta(b[k]-a[k])],key];
   html+='<h3>Your payslip</h3>'+table(['Current','Proposed','Change'],[
     row('Salary after sacrifice','cash'),row('Income Tax','tax'),row('Employee NI','ni'),row('Student loan','student'),row('Postgraduate loan','postgrad'),row('Take-home pay','net',true)
