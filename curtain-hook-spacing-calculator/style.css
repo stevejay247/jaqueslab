@@ -1,0 +1,24 @@
+[hidden]{display:none!important}
+main.calculator{padding-top:36px}
+.layout,.ends{display:grid;gap:20px;grid-template-columns:minmax(320px,2fr) minmax(0,3fr);align-items:start}
+.ends{grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.layout{margin-top:30px}
+.layout>div,form{padding:clamp(16px,2.4vw,34px);border-radius:26px;background:#e5f4eb;min-width:0}
+.layout>div{background:#f4f0e6;scroll-margin:15px}
+.layout h2{margin:0 0 18px}
+label{display:block;margin-top:12px}
+.layout p,.direction{font-size:15px;margin:10px 0}
+.layout .buttons{margin-top:20px;gap:10px;font-size:15px}
+.panel{background:white;padding:18px;border-radius:18px;margin-top:16px}
+.panel h3{font-size:21px}
+.panel p{margin-bottom:0}
+.direction{display:flex;align-items:center;color:var(--green);gap:5px}
+.direction span{flex:1;border-top:1px solid #a5c4bc}
+.tape{margin:15px 7px;background:repeating-linear-gradient(90deg,#d8e5dd 0 4px,#ecf4ee 4px 12px);height:30px;border-radius:5px;position:relative}
+.tape i{position:absolute;width:8px;top:-5px;height:27px;border-radius:6px;background:var(--green);transform:translateX(-50%)}
+.marks{display:flex;flex-wrap:wrap;gap:6px}
+.marks button{background:#eef7f1;border:1px solid #b4dbca;border-radius:10px;padding:8px;min-width:44px;min-height:44px;font-weight:700}
+.marks button[aria-pressed=true]{background:var(--green);color:white;text-decoration:line-through}
+article p a{text-decoration:underline}
+@media(max-width:850px){.layout{grid-template-columns:100%}.panel{padding:14px}}
+@media print{header,footer,aside.end-banner,article,form,.crumb,.buttons button,main>p{display:none!important}.layout{display:block}.panel{break-inside:avoid}.wrap{width:100%}.marks button{color:black!important}}
