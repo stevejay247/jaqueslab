@@ -75,10 +75,12 @@
 <h2>1. Your electricity tariff</h2>
 <div class="two"><label>Tariff type<select id="tariff"><option value="single">One electricity rate</option><option value="dual">Peak and off-peak rates</option></select></label>
 <label><span id="rateLabel">Electricity (p/kWh)</span><input type="number" id="high" required step="any" min="0" max="1000" placeholder="e.g. 25"></label></div>
+<div id="clockBar" hidden><button type="button" value="0">24-hour</button><input type="range" id="clockMode" min="0" max="1" step="1" value="0" aria-label="Clock format"><button type="button" value="1">AM/PM</button></div>
 <div class="three" id="rates" hidden>
 <label>Off-peak (p/kWh)<input type="number" id="low" required step="any" min="0" max="1000" placeholder="e.g. 10"></label>
 <label>Off-peak starts<input type="time" id="open" required></label>
 <label>Off-peak ends<input type="time" id="close" required></label></div>
+<p id="windowHint" class="hint" hidden></p>
 <label class="check"><input type="checkbox" id="meter"> Include metered water and sewerage</label>
 <label id="waterWrap" hidden>Combined variable charge (£ per m³)<input type="number" id="water" min="0" max="100" step="any" required placeholder="e.g. 4.50"><span class="hint">Use the effective charge for 1,000 litres. Exclude standing charges.</span></label>
 <h2>2. Compare your programmes</h2>

@@ -1,13 +1,14 @@
 const Spacing = (() => {
   function plan({mode, pair, size, outer, inner, count, basis, gap}) {
     const pockets = mode === 'pockets';
-    const valid = n => Number.isFinite(n) && n >= 0 && n <= 10000 &&
-      (pockets ? Number.isInteger(n) : Math.abs(n*100-Math.round(n*100)) < 1e-8);
+    // Converted inch values can have four decimal places in centimetres.
+    const scale = pockets ? 1 : mode === 'measured' ? 10000 : 100;
+    const valid = n => Number.isFinite(n) && n >= 0 && n <= (mode === 'measured' ? 25400 : 10000) &&
+      (pockets ? Number.isInteger(n) : Math.abs(n*scale-Math.round(n*scale)) < 1e-6);
     if (![size, outer, inner].every(valid)) throw Error(pockets ?
       'Use whole pocket counts from 0 to 10,000 in all three boxes.' :
       'Use measurements from 0 to 10,000 with up to two decimal places.');
-    // Work in hundredths for measurements, so exact multiples need no extra hook.
-    const scale = pockets ? 1 : 100;
+
     const width = Math.round(size*scale);
     const first = Math.round(outer*scale) + (pockets ? 1 : 0);
     const distance = width - Math.round(inner*scale) - first;

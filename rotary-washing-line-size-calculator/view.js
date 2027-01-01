@@ -1,23 +1,109 @@
 (() => {
   const el=id=>document.getElementById(id);
   const form=el('settings'),model=el('model');
-  const m=cm=>(cm/100).toFixed(2)+' m';
-  const cm=id=>Math.round(el(id).valueAsNumber*100);
+  const slider=el('units');
+  const imperial=()=>slider.value==='1';
+  function feet(n,down=false){
+    const tenths=(down?Math.floor:Math.round)(n/2.54*10+1e-8);
+    return Math.floor(tenths/120)+' ft '+(tenths%120)/10+' in';
+  }
+  // Round displayed metres up to the next centimetre, keeping exact values for fit checks.
+  const metres=n=>(Math.ceil(n-1e-9)/100).toFixed(2);
+  const m=n=>imperial()?feet(n):metres(n)+' m';
+  const space=n=>imperial()?(n<30.48?Number((n/2.54).toFixed(1))+' in':feet(n)):Number((n+1e-9).toFixed(1))+' cm';
+  const modelName=name=>imperial()?name.replace(/(\d+) m\b/,(_,n)=>feet(n*100)):name;
   const models=Garden.models;
   models.forEach(([name],i)=>model.add(new Option(name,i)));
   model.add(new Option('Enter my own diameter',models.length));
   model.options[3].defaultSelected=true;
+
+  // Preserve the underlying measurement when switching between rounded displays.
+  const dimensions=new WeakMap();
+  const cm=id=>dimensions.get(el(id)).value;
+  function display(input,value){
+    const field=dimensions.get(input);
+    field.value=value;
+    field.title.textContent=field.name+(imperial()?'':' (m)');
+    field.wrap.classList.toggle('imperial',imperial());
+    field.extra.hidden=!imperial();
+    field.inches.disabled=!imperial()||input.disabled;
+    input.setAttribute('aria-label',field.name+(imperial()?' in feet':' in metres'));
+    input.step=imperial()?'1':'any';
+    input.min=imperial()||field.zero?0:0.000001;
+    input.max=imperial()?164:50;
+    input.required=!imperial();
+    input.setCustomValidity('');
+    field.inches.setCustomValidity('');
+    const total=Math.round(value/2.54*100);
+    input.value=Number.isFinite(value)?(imperial()?Math.floor(total/1200):metres(value)):'';
+    field.inches.value=Number.isFinite(value)?total%1200/100:'';
+  }
   function setup(input){
+    const label=input.parentElement;
+    const name=label.firstChild.textContent.replace(' (m)','');
+    const zero=['standing','wind','sx','sy'].includes(input.id)||input.className==='offset';
+    const wrap=document.createElement('div');
+    wrap.className='measure';
+    label.before(wrap);
+    wrap.append(label);
+    const title=document.createElement('span');
+    label.firstChild.replaceWith(title);
     input.type='number';
-    input.required=true;
-    input.step='0.01';
-    input.min=['standing','wind','sx','sy'].includes(input.id)||input.className==='offset'?0:0.01;
-    input.max=50;
+    input.classList.add('dimension');
+    const extra=document.createElement('label');
+    extra.innerHTML='<span>Inches</span><input type="number" min="0" max="11.999999" step="any" placeholder="0">';
+    const inches=extra.querySelector('input');
+    inches.setAttribute('aria-label',name+' in inches');
+    wrap.append(extra);
+    dimensions.set(input,{wrap,title,name,zero,extra,inches});
+    function update(){
+      const field=dimensions.get(input);
+      const blank=!input.value&&(!imperial()||!inches.value);
+      const raw=imperial()?(Number(input.value)*12+Number(inches.value))*2.54:Number(input.value)*100;
+      field.value=blank?NaN:Number(raw.toFixed(6));
+      input.setCustomValidity('');
+      if(blank||(!zero&&raw<=0)||raw>5000){
+        input.setCustomValidity('Enter a valid '+name.toLowerCase()+'.');
+      }
+      if(!input.validity.valid||(imperial()&&!inches.validity.valid))field.value=NaN;
+    }
+    input.addEventListener('input',update);
+    input.addEventListener('blur',()=>{
+      if(!imperial()&&Number.isFinite(dimensions.get(input).value)){
+        input.value=metres(dimensions.get(input).value);
+      }
+    });
+    inches.addEventListener('input',update);
+    display(input,Number(input.defaultValue)*100);
   }
   form.querySelectorAll('input').forEach(setup);
+  function unitsChanged(reset=false){
+    const useFeet=imperial();
+    slider.setAttribute('aria-valuetext',useFeet?'Imperial':'Metric');
+    el('unitBar').classList.toggle('feet',useFeet);
+    for(const input of form.querySelectorAll('.dimension')){
+      display(input,reset?Number(input.defaultValue)*100:dimensions.get(input).value);
+    }
+    for(const node of document.querySelectorAll('[data-imperial]')){
+      if(!node.dataset.metric)node.dataset.metric=node.textContent;
+      node.textContent=useFeet?node.dataset.imperial:node.dataset.metric;
+    }
+    models.forEach(([name,diam],i)=>{
+      const title=modelName(name);
+      model.options[i].textContent=title;
+      const row=document.querySelector('article tbody').rows[i];
+      row.querySelector('a').textContent=title;
+      row.cells[1].textContent=m(diam);
+    });
+    render();
+  }
+  slider.oninput=()=>unitsChanged();
+  for(const button of el('unitBar').querySelectorAll('button')){
+    button.onclick=()=>{slider.value=button.value;unitsChanged();};
+  }
   const setMode=(id,show)=>{
     el(id).hidden=!show;
-    el(id).querySelectorAll('input').forEach(i=>i.disabled=!show);
+    el(id).querySelectorAll('input').forEach(i=>i.disabled=!show||i.parentElement.hidden);
   };
   function addBlock(){
     const box=document.createElement('fieldset');
@@ -51,7 +137,7 @@
     garden.onclick=e=>{
       const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(garden.getScreenCTM().inverse());
       if(q.x<0||q.y<0||q.x>w||q.y>h)return;
-      el('sx').value=Math.round(q.x)/100;el('sy').value=Math.round(q.y)/100;
+      display(el('sx'),Math.round(q.x));display(el('sy'),Math.round(q.y));
       el('position').value='fixed';render();
     };
   }
@@ -68,13 +154,15 @@
       el('headline').textContent=msg;
     };
     if(!own&&!(cm('diameter')>0&&cm('diameter')<=5000))delete el('diameter').dataset.used;
-    if(!form.checkValidity())return error('Check the measurements. Enter metres up to 50, with at most two decimal places. Widths, depths, and diameters must be positive.');
+    if(!form.checkValidity()||[...form.querySelectorAll('.dimension')].some(i=>!i.disabled&&!Number.isFinite(dimensions.get(i).value))){
+      return error(imperial()?'Enter whole feet and fewer than 12 inches, up to 164 ft 0.5 in. Widths, depths, and diameters must be positive.':'Enter metres up to 50. Widths, depths, and diameters must be positive.');
+    }
     const w=cm('width'),h=cm('depth'),standing=cm('standing'),wind=cm('wind'),clearance=standing+wind;
     const blocks=boxes.map(box=>{
-      const [x,y,w,h]=[...box.querySelectorAll('input')].map(i=>Math.round(i.valueAsNumber*100));
+      const [x,y,w,h]=[...box.querySelectorAll('.dimension')].map(i=>dimensions.get(i).value);
       return {x,y,w,h,name:box.querySelector('select').value};
     });
-    const bad=blocks.findIndex(b=>b.x+b.w>w||b.y+b.h>h);
+    const bad=blocks.findIndex(b=>b.x+b.w>w+1e-8||b.y+b.h>h+1e-8);
     if(bad>=0)return error('Obstacle '+(bad+1)+' extends outside the garden. Check its size and offsets.');
     const g={w,h,blocks,clearance,standing,wind};
     if(mode==='fixed'&&(cm('sx')>w||cm('sy')>h))return error('The socket must be inside the garden.');
@@ -83,11 +171,11 @@
     const [name,d,arms]=list[+model.value];
     const {gap,spare,state}=Garden.fit(p.radius,d,clearance);
     const max=Math.max(0,Math.floor(2*(p.radius-clearance)+1e-8));
-    const position=n=>Number((n/100).toFixed(3))+' m';
-    const space=n=>Number((n+1e-9).toFixed(1))+' cm';
-    const message=gap<=0?'The arms touch or cross the nearest edge.':Math.abs(spare)<1e-8?'This uses exactly the space you allowed.':spare<0?(gap<wind?'The wind allowance reaches beyond the available space.':'After allowing for wind, only '+space(gap-wind)+' remains for standing.')+' You need '+space(-spare)+' more on the tightest side.':space(spare)+' to spare beyond your chosen clearance.';
+    const position=m;
+    const maximum=imperial()?feet(Math.max(0,2*(p.radius-clearance)),true):m(max);
+    const message=state==='blocked'?'The arms touch or cross the nearest edge.':Math.abs(spare)<1e-8?'This uses exactly the space you allowed.':spare<0?(gap<wind?'The wind allowance reaches beyond the available space.':'After allowing for wind, only '+space(gap-wind)+' remains for standing.')+' You need '+space(-spare)+' more on the tightest side.':space(spare)+' to spare beyond your chosen clearance.';
     el('plan').hidden=el('compare').hidden=false;
-    el('headline').innerHTML='<small>'+name+' · '+m(d)+' turning circle</small><h2>'+titles[state]+'</h2><p>'+message+'</p><div class="numbers"><div><b>'+m(max)+'</b>Max. diameter with clearance</div><div><b>'+m(d+2*clearance)+'</b>Space needed across</div></div><p>Each side allows '+wind+' cm for wind plus '+standing+' cm to stand, '+clearance+' cm in total.</p>';
+    el('headline').innerHTML='<small>'+modelName(name)+' · '+m(d)+' turning circle</small><h2>'+titles[state]+'</h2><p>'+message+'</p><div class="numbers"><div><b>'+maximum+'</b>Max. diameter with clearance</div><div><b>'+m(d+2*clearance)+'</b>Space needed across</div></div><p>Each side allows '+space(wind)+' for wind plus '+space(standing)+' to stand, '+space(clearance)+' altogether.</p>';
     el('location').textContent='Socket: '+position(p.x)+' from the left and '+position(p.y)+' from the top. Nearest limit: '+p.limit+' ('+space(p.radius)+' away).';
     draw(g,p,d,arms,state);
     el('choices').replaceChildren();
@@ -96,7 +184,7 @@
       const b=document.createElement('button');
       b.type='button';b.className='choice '+f.state;
       b.setAttribute('aria-pressed',i===+model.value);
-      b.innerHTML='<b>'+label+'</b><span>'+m(diam)+' circle · '+m(diam+2*clearance)+' needed</span><strong>'+({fits:'Fits',tight:'Short of clearance',blocked:'Obstructed'})[f.state]+'</strong>';
+      b.innerHTML='<b>'+modelName(label)+'</b><span>'+m(diam)+' circle · '+m(diam+2*clearance)+' needed</span><strong>'+({fits:'Fits',tight:'Short of clearance',blocked:'Obstructed'})[f.state]+'</strong>';
       b.onclick=()=>{model.value=i;render();focusPlan();};
       el('choices').append(b);
     });
@@ -107,6 +195,6 @@
   el('add').onclick=addBlock;
   form.oninput=render;
   form.onsubmit=e=>{e.preventDefault();focusPlan();};
-  form.onreset=()=>{delete el('diameter').dataset.used;el('blocks').replaceChildren();setTimeout(render,0);};
-  render();
+  form.onreset=()=>{delete el('diameter').dataset.used;el('blocks').replaceChildren();setTimeout(()=>unitsChanged(true),0);};
+  unitsChanged();
 })();

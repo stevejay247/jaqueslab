@@ -59,16 +59,17 @@
 <div class="crumb"><a href="/">JaquesLab</a> / Free tool</div>
 <h1>Bedtime calculator</h1>
 <p>Enter your wake-up time and how long you usually take to fall asleep. This sleep calculator works backwards in 90-minute blocks to suggest three bedtimes.</p>
+<div id="clockBar"><button type="button" value="0">24-hour</button><input type="range" id="clockMode" autocomplete="off" min="0" max="1" step="1" value="0" aria-label="Clock format"><button type="button" value="1">AM/PM</button></div>
 <form class="colour1"><div class="pair"><label>Wake-up time<input required id="wake" type="time" value="07:00" ></label><label>Time to fall asleep (mins)<input required id="allow" type="number" value="15" min="0" max="180"></label></div><button class="btn">Calculate →</button><output aria-live="polite"></output></form><p class="note">These are planning estimates. Actual sleep cycles vary. The six-hour option is a short night, not a target.</p>
-<h2>What time should I go to bed for a 7 am alarm?</h2>
-<div class="example"><p>If you take 15 minutes to fall asleep, getting into bed at <strong>21:45</strong> leaves nine hours for sleep. Going to bed at <strong>23:15</strong> leaves seven and a half hours.</p>
-<p>For eight hours of sleep, count back eight hours from 07:00 to 23:00, then allow 15 minutes to fall asleep. That gives you <strong>22:45</strong>.</p></div>
+<h2>What time should I go to bed for a <time data-clock="420">07:00</time> alarm?</h2>
+<div class="example"><p>If you take 15 minutes to fall asleep, getting into bed at <strong><time data-clock="1305">21:45</time></strong> leaves nine hours for sleep. Going to bed at <strong><time data-clock="1395">23:15</time></strong> leaves seven and a half hours.</p>
+<p>For eight hours of sleep, count back eight hours from <time data-clock="420">07:00</time> to <time data-clock="1380">23:00</time>, then allow 15 minutes to fall asleep. That gives you <strong><time data-clock="1365">22:45</time></strong>.</p></div>
 <h2>Frequently asked questions</h2>
 <details><summary>Why does the calculator use 90-minute sleep cycles?</summary><p>It’s a simple way to compare bedtimes. The <a href="https://www.nhlbi.nih.gov/health/sleep/stages-of-sleep">US National Heart, Lung, and Blood Institute</a> describes cycles of around 80 to 100 minutes. The calculator can’t predict your sleep stages or how rested you’ll feel.</p></details>
-<details><summary>What if I take half an hour to fall asleep?</summary><p>Enter 30 in the second box. With a 07:00 alarm, the nine-hour option moves from 21:45 to 21:30. Allow any extra time for reading or winding down separately.</p></details>
+<details><summary>What if I take half an hour to fall asleep?</summary><p>Enter 30 in the second box. With a <time data-clock="420">07:00</time> alarm, the nine-hour option moves from <time data-clock="1305">21:45</time> to <time data-clock="1290">21:30</time>. Allow any extra time for reading or winding down separately.</p></details>
 <details><summary>Why isn’t eight hours one of the results?</summary><p>The three results use six, five, and four blocks of 90 minutes. Eight hours falls between two of them. Use the worked example above if you prefer a fixed number of hours.</p></details>
 <details><summary>What does “previous day” mean?</summary><p>It means the calendar day before your alarm. For a Monday morning alarm, a bedtime marked “previous day” falls on Sunday evening.</p></details>
-<a class="row tool-link" href="/sleepwindow/"><img class="icon" src="/assets/10.jpg" width="48" height="48" alt=""><div><small>Bedtime planner</small><h3>SleepWindow</h3></div><span>→</span></a><a class="row" href="/guides/bedtime-for-7am/"><div><small>Guide</small><h3>What time should I go to bed if I wake up at 7 am?</h3></div><span>→</span></a>
+<a class="row tool-link" href="/sleepwindow/"><img class="icon" src="/assets/10.jpg" width="48" height="48" alt=""><div><small>Bedtime planner</small><h3>SleepWindow</h3></div><span>→</span></a><a class="row" href="/guides/bedtime-for-7am/"><div><small>Guide</small><h3>What time should I go to bed if I wake up at <time data-clock="420">07:00</time>?</h3></div><span>→</span></a>
 <aside class="end-banner" aria-label="Advertisements">
   <span>Advertisements</span>
   <ins class="adsbygoogle" data-ad-client="ca-pub-5873316414022120" data-ad-slot="6611913178"></ins>

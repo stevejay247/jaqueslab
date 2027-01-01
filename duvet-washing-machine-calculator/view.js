@@ -4,6 +4,43 @@
   const num=id=>value(id)===''?null:el(id).valueAsNumber;
   const cash=n=>'£'+(Math.round((n+Number.EPSILON)*100)/100).toFixed(2);
   let status, previousDrying;
+  const kgPerPound=0.45359237;
+  const weightFields=['capacity','weight','limit'];
+  const imperial=()=>value('units')==='1';
+  const unit=()=>imperial()?'lbs':'kg';
+  const rounded=n=>(Math.round((n+Number.EPSILON)*100)/100).toFixed(2);
+  const formatWeight=kg=>rounded(imperial()?kg/kgPerPound:kg);
+  const quantity=kg=>formatWeight(kg)+' '+unit();
+
+  // Keep the original weight in kilograms so display rounding cannot change a limit check.
+  const weights={};
+  function displayWeights(reset=false){
+    el('unitBar').classList.toggle('pounds',imperial());
+    el('units').setAttribute('aria-valuetext',imperial()?'Imperial, pounds':'Metric, kilograms');
+    for(const id of weightFields){
+      const field=el(id);
+      if(reset)weights[id]=field.defaultValue?Number(field.defaultValue):null;
+      field.min=formatWeight(id==='capacity'?0.1:0.01);
+      field.max=formatWeight(100);
+      field.value=weights[id]===null?'':formatWeight(weights[id]);
+    }
+    for(const node of document.querySelectorAll('[data-kg]'))node.textContent=quantity(Number(node.dataset.kg));
+    for(const node of document.querySelectorAll('.massUnit'))node.textContent=unit();
+    render();
+  }
+  for(const id of weightFields){
+    const field=el(id);
+    field.addEventListener('input',()=>{
+      weights[id]=num(id)===null?null:num(id)*(imperial()?kgPerPound:1);
+    });
+    field.addEventListener('blur',()=>{
+      if(field.validity.valid&&weights[id]!==null)field.value=formatWeight(weights[id]);
+    });
+  }
+  el('units').oninput=()=>displayWeights();
+  for(const button of el('unitBar').querySelectorAll('button')){
+    button.onclick=()=>{el('units').value=button.value;displayWeights();};
+  }
   function render(){
     const box=el('result');
     if(!el('checker').checkValidity()){
@@ -15,16 +52,16 @@
     }
     const x={};
     for(const id of ['size','fill','manual','fit','care','dry'])x[id]=value(id);
-    for(const id of ['weight','limit','capacity','tog','maxTog'])x[id]=num(id);
+    Object.assign(x,weights,{tog:num('tog'),maxTog:num('maxTog')});
     const r=Duvet.check(x);
     status=r.status;
     box.dataset.status=status;
     const title={stop:'Hold off washing',pending:'Check before washing',likely:'Likely suitable at home'}[status];
     const list=(heading,items)=>items.length?'<h3>'+heading+'</h3><ul>'+items.map(t=>'<li>'+t+'</li>').join('')+'</ul>':'';
-    box.innerHTML='<small>'+x.size+' · '+(x.tog?x.tog+' tog · ':'')+x.capacity+' kg machine</small><h2>'+title+'</h2>'+
+    box.innerHTML='<small>'+x.size+' · '+(x.tog?x.tog+' tog · ':'')+quantity(x.capacity)+' machine</small><h2>'+title+'</h2>'+
       (r.stop.length?list('What rules it out',r.stop):list('Still to check',r.pending))+
       (status==='likely'?'<p>Your answers meet the checks for this programme. Follow the exact settings on the label and in your manual.</p>':'')+
-      (r.target?'<div class="reference"><b>'+r.target+' kg</b> general starting point for a '+x.size.toLowerCase()+' duvet. The machine’s programme limits still apply.</div>':'')+
+      (r.target?'<div class="reference"><b>'+quantity(r.target)+'</b> general starting point for a '+x.size.toLowerCase()+' duvet. The machine’s programme limits still apply.</div>':'')+
       (r.stop.length?'':list('Care notes',r.notes))+
       '<p>This is a guide for one duvet. The label and appliance instructions take priority.</p><a href="#compare">Compare washing costs ↓</a>';
     prices();
@@ -74,7 +111,7 @@
   el('checker').onreset=()=>{
     if(previousDrying!==undefined)el('dryEnergy').value=previousDrying;
     previousDrying=undefined;
-    setTimeout(render,0);
+    setTimeout(()=>displayWeights(true),0);
   };
   el('prices').oninput=e=>{
     if(e.target===el('dryEnergy'))previousDrying=undefined;
@@ -89,5 +126,5 @@
     prices();
   },0);
   el('prices').onsubmit=e=>e.preventDefault();
-  render();
+  displayWeights(true);
 })();

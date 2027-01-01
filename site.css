@@ -150,3 +150,19 @@ article section{padding:0 0 12px}
 .calculator .crumb { display: block; font-size: 15px; color: var(--green); }
 .calculator .crumb a { text-decoration: underline; }
 .calculator details + .row { margin-top: 20px; }
+
+#clockBar{display:flex;align-items:center;gap:10px;width:max-content;margin:22px auto 0;background:#e5f4eb;border-radius:40px;padding:6px 14px}
+#clockBar button{background:none;color:#4a6059;padding:6px;font-size:16px}
+#clockBar:not(.twelve) button:first-child,#clockBar.twelve button:last-child{color:#00543d;font-weight:800}
+#clockMode{width:62px;height:34px;border-radius:20px;background:var(--green);padding:4px;margin:0;cursor:pointer;appearance:none}
+#clockMode::-webkit-slider-thumb{appearance:none;width:26px;height:26px;background:white;border-radius:50%}
+#clockMode::-moz-range-thumb{width:26px;height:26px;background:white;border-radius:50%;border:0}
+@media print{#clockBar{display:none}}
+#clockBar{max-width:100%;gap:6px;padding:6px 10px}
+#clockMode{margin:0;border:0}
+.calculator #clockBar{margin:20px auto}
+.timeGroup{font-size:16px;font-weight:650;min-width:0}
+.timeParts{display:flex;align-items:center;gap:5px;margin-top:7px}
+.timeParts select{flex:1;min-width:0;margin:0;padding:5px;font-variant-numeric:tabular-nums}
+.timeParts select[hidden],.timeGroup input[hidden]{display:none}
+.clockStamp,time[data-clock],output b{white-space:nowrap}

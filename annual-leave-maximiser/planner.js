@@ -6,13 +6,14 @@ const value=id=>el(id).value;
 const read=id=>day(value(id));
 const format=(d,options={day:'numeric',month:'short',year:'numeric'})=>new Date(d*86400000).toLocaleDateString('en-GB',{timeZone:'UTC',...options});
 const pad=n=>String(n).padStart(2,'0');
-const today=day(new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/London'}));
-const year=Number(iso(today).slice(0,4));
+const ukToday=()=>day(new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/London'}));
+const today=ukToday(),first=today+1;
+const year=Number(iso(first).slice(0,4));
 const month=d=>day(iso(d).slice(0,7)+'-01');
 const interval=(s,e)=>Array.from({length:e-s+1},(_,i)=>s+i);
 const label=(s,e)=>format(s)+(s===e?'':' – '+format(e));
 const profiles=[],edit=new Map();
-let data,first,last,view,current,worker;
+let data,last,view,current,worker;
 function fail(msg){
   el('error').textContent=msg;el('error').focus();
 }
@@ -26,7 +27,7 @@ function reveal(node,on){
   fields(node,'input,select').forEach(f=>f.disabled=!on);
 }
 function selectYear(y){
-  el('from').value=iso(Math.max(day(y+'-01-01'),today));
+  el('from').value=iso(Math.max(day(y+'-01-01'),first));
   el('to').value=y+'-12-31';
   sync();
 }
@@ -47,7 +48,7 @@ function sync(){
     const renew=pad(m)+'-'+pad(f('renew').value);
     reveal(f('next'),Number.isFinite(a+b)&&leaveYear(a,{renew})!==leaveYear(b,{renew}));
     if(!data)return;
-    const events=data[f('region').value].events.filter(e=>day(e.date)>=a&&day(e.date)<=b);
+    const events=data[f('region').value].events.filter(e=>day(e.date)>=Math.max(a,first)&&day(e.date)<=b);
     f('holidays').replaceChildren();
     for(const e of events){
       const l=document.createElement('label'),box=document.createElement('input');
@@ -106,7 +107,8 @@ function person(p){
 function run(keepMonth=false){
   reset();
   const a=read('from'),b=read('to');
-  if(!Number.isFinite(a+b)||a<first||b>last||b<a||b-a>=366)return fail('Choose 1 to 366 days within the available bank holiday calendar.');
+  if(a<=ukToday())return fail('Choose a start date from tomorrow onwards (UK time).');
+  if(!Number.isFinite(a+b)||b>last||b<a||b-a>=366)return fail('Choose 1 to 366 days within the available bank holiday calendar.');
   const people=profiles.slice(0,+value('party')).map(person);
   for(const p of people){
     if(leaveYear(b,p)-leaveYear(a,p)>1)return fail('Choose a period that includes only one renewal per person.');
@@ -270,13 +272,13 @@ async function init(){
       const lists=['england-and-wales','scotland','northern-ireland'].map(k=>info[k].events);
       const lastYear=Math.min(...lists.map(list=>Math.max(...list.filter(x=>x.date.slice(5,7)==='12').map(x=>Number(x.date.slice(0,4))))));
       if(!(lastYear>=year))continue;
-      data=info;first=today;last=day(lastYear+'-12-31');
+      data=info;last=day(lastYear+'-12-31');
       for(const id of ['from','to']){el(id).min=iso(first);el(id).max=iso(last);}
       for(let y=year;y<=lastYear;y++){
-        const btn=document.createElement('button');btn.type='button';btn.className='quiet';btn.textContent=y===year?'Rest of '+y:String(y);
+        const btn=document.createElement('button');btn.type='button';btn.className='quiet';btn.textContent=y===year&&iso(first).slice(5)!=='01-01'?'Rest of '+y:String(y);
         btn.onclick=()=>selectYear(y);el('years').append(btn);
       }
-      el('source').textContent=(url==='holidays.json'?'Using saved GOV.UK dates. Confirm any changes before booking.':'Bank holidays from GOV.UK.')+' Plan up to 366 days.';
+      el('source').textContent=(url==='holidays.json'?'Using saved GOV.UK dates. Confirm any changes before booking.':'Bank holidays from GOV.UK.')+' Plan up to 366 days starting tomorrow (UK time).';
       el('go').disabled=false;
       selectYear(Math.min(lastYear,year+(day(year+'-12-31')-today<90?1:0)));return;
     }catch{}

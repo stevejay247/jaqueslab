@@ -2,14 +2,14 @@
 <html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Best Day Off Work Calculator UK | Monday or Friday? | JaquesLab</title>
-<meta name="description" content="Compare three-day, four-day, and compressed working weeks across five years of UK bank holidays. Find the best weekday off for long weekends or shorter work runs.">
+<meta name="description" content="Compare three to six working days a week, including weekends. Find the best days off for UK bank holidays, full weekends, and longer breaks over five years.">
 <link rel="canonical" href="https://jaqueslab.uk/best-day-off-work-calculator/">
 <link rel="icon" href="/assets/mark.svg">
 <meta property="og:site_name" content="JaquesLab">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Best Day Off Work Calculator UK | Monday or Friday?">
-<meta property="og:description" content="Compare three-day, four-day, and compressed working weeks across five years of UK bank holidays. Find the best weekday off for long weekends or shorter work runs.">
+<meta property="og:description" content="Compare three to six working days a week, including weekends. Find the best days off for UK bank holidays, full weekends, and longer breaks over five years.">
 <meta property="og:url" content="https://jaqueslab.uk/best-day-off-work-calculator/">
 <meta property="og:image" content="https://jaqueslab.uk/assets/best-day-off-work-calculator.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
       "@type": "WebApplication",
       "name": "Best Day Off Work Calculator UK | Monday or Friday?",
       "url": "https://jaqueslab.uk/best-day-off-work-calculator/",
-      "description": "Compare three-day, four-day, and compressed working weeks across five years of UK bank holidays. Find the best weekday off for long weekends or shorter work runs.",
+      "description": "Compare three to six working days a week, including weekends. Find the best days off for UK bank holidays, full weekends, and longer breaks over five years.",
       "inLanguage": "en-GB",
       "publisher": {
         "@type": "Organization",
@@ -66,50 +66,77 @@
 <body><header><div class="wrap bar"><a class="brand" href="/"><img src="/assets/mark.svg" alt="">JaquesLab</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="/#apps">Apps</a><a href="/tools/" aria-current="page">Tools</a><a href="/guides/">Guides</a><a class="contact" href="mailto:hello@jaqueslab.uk">Get in touch ↗</a></nav></div></header><main class="wrap calculator">
 <div class="crumb"><a href="/">JaquesLab</a> / <a href="/tools/">Tools</a> / Working patterns</div>
 <h1>Best Day Off Work <em>Calculator</em></h1>
-<p>Monday, Friday, or a break midweek? Compare every three-day or four-day working week against UK bank holidays. See how many days you’ll work and how often you’ll get a long weekend.</p>
-<noscript>Turn on JavaScript to compare your options. There’s a worked example below.</noscript>
+<p>Choose a day off and see how it changes your week, your time off, and your gross pay.</p>
+<div class="demo"><div><b>Try a 27-hour 15-minute week</b><p>Start with 5h 27m each day from Monday to Friday, then adjust the split. The example assumes bank holidays are extra days off in England and Wales.</p></div><button class="quiet" type="button" id="example">Try a five-day example</button></div>
+<noscript>Enable JavaScript to compare your working week.</noscript>
 <div class="layout">
-<form id="settings">
-<h2>Your working week</h2>
+<form id="settings" autocomplete="off">
+<h2>1. How do you work now?</h2>
+<p>Tick the days you work and enter paid time, excluding unpaid breaks. Tick “Fixed” if you must keep working that day.</p>
+<div id="week"><div class="day heads"><span>Workday</span><span>Hours</span><span>Mins</span><span>Fixed</span></div></div>
+<p id="total"></p>
+<label>Hourly wage (£), optional<input type="number" step="0.01" min="0" max="100000" id="rate" placeholder="Enter your hourly rate"></label>
+<h2>2. What would you like to change?</h2>
+<label>My aim<select id="aim"><option value="one">Take one day off each week</option><option value="reduce">Work fewer days</option><option value="swap">Change which days I work</option></select></label>
+<label id="targetWrap" hidden>Days to work each week<select id="target"></select></label>
+<label id="dayWrap">Which day would you like off?<select id="dayOff"><option value="">Recommend a day for me</option></select></label>
+<fieldset id="multiDays" hidden>
+<legend>Which days would you like off?</legend>
+<p id="pickHelp"></p>
+<div id="dayChoices"></div>
+<p id="pickStatus" role="status"></p>
+<button type="button" class="quiet" id="clearDays">Clear choices</button>
+</fieldset>
+<label id="scopeWrap" hidden>When can you work?<select id="scope"><option value="5">Monday to Friday</option><option value="7">Any of seven days</option></select></label>
+<label id="hoursWrap">What can you do with those hours?<select id="hoursMode"><option value="keep">Keep my weekly hours</option><option value="drop">Drop the hours on days off</option><option value="both">Either option is allowed</option></select></label>
+<p id="rule"></p>
+<h2>3. What matters most?</h2>
+<label>My priority<select id="goal"><option value="weekends">Most long weekends</option><option value="free">Most days off before booking leave</option><option value="full">Most complete weekends off</option><option value="longest">Longest unbroken break</option><option value="onDuty">Most bank holidays on workdays</option><option value="maxWork">Fewest days working in a row</option><option value="balance">Most leave hours left</option><option value="minutes">Keep the most paid hours</option></select></label>
 <label>Bank holiday calendar<select id="region"><option value="england-and-wales">England and Wales</option><option value="scotland">Scotland</option><option value="northern-ireland">Northern Ireland</option></select></label>
 <label>Compare dates<select id="period"></select></label>
-<label>Working week<select id="pattern"><option value="4">Four days</option><option value="3">Three days</option><option value="4c">Four compressed days</option><option value="3c">Three compressed days</option></select></label>
-<label>Weekly paid hours<input id="hours" type="number" value="30" min="0.1" max="96" step="any" required></label>
-<p id="daily"></p>
 <label>How does your employer treat bank holidays?<select id="policy"><option value="extra">Extra day off if scheduled</option><option value="pool">Deduct from leave allowance</option><option value="lieu">Time back if already off</option><option value="work">Normal working day</option></select></label>
 <p id="policyNote"></p>
-<label id="pool" hidden>Annual allowance including bank holidays (hours)<input type="number" id="allowance" min="0" max="8760" step="any" placeholder="Enter your agreed hours"></label>
-<label>What matters most?<select id="goal"><option value="weekends">Most long weekends</option><option value="free">Most fixed days off</option><option value="longest">Longest unbroken break</option><option value="maxWork">Fewest days working in a row</option><option value="balance">Most flexible leave hours</option></select></label>
-<div class="buttons"><button class="btn">See comparison ↓</button><button type="button" id="resetPlan" class="quiet">Reset</button></div>
+<div id="pool" hidden>
+<label>Current annual leave including bank holidays (hours)<input type="number" id="allowance" min="0" max="8760" step="any" required></label>
+<label>New annual leave (hours), if different<input type="number" id="nextAllowance" min="0" max="8760" step="any" placeholder="Same as current"></label>
+<p>Use agreed allowances, including any adjustment for reduced hours.</p></div>
+<div class="buttons"><button class="btn">Compare my week ↓</button><button type="button" id="resetPlan" class="quiet">Reset</button></div>
 </form>
 <div id="result" tabindex="-1">
-<div id="headline" aria-live="polite">Loading holiday dates…</div>
+<div id="warning" role="status"></div>
 <div id="output" hidden>
-<div id="strip"></div>
+<div class="tabs" id="tabs" hidden><button type="button" id="keep">Keep hours</button><button type="button" id="drop">Drop hours</button></div>
+<div id="headline" aria-live="polite"></div>
+<div id="changes"></div>
+<div id="salary"></div>
 <div id="figures"></div>
 <p id="insight"></p>
-<div id="breakdown"></div>
-</div>
-</div>
-</div>
+<details><summary>Year-by-year figures</summary><div id="breakdown"></div></details>
+<details><summary>Bank holidays on your proposed pattern</summary><div id="dates"></div></details>
 <p id="source"></p>
+</div></div></div>
 <div id="ranking" hidden>
-<h2>All working patterns</h2>
-<p>Ordered by your priority. Choose a row to see its weekly pattern and yearly figures above. A star marks every joint winner.</p>
+<h2 id="patternCount"></h2>
+<p>Choose a pattern to see it alongside your current week. Stars mark the best results for your priority. Ties show higher paid hours first, then more days off before booking leave.</p>
 <div id="options"></div>
-<p id="accounting"></p>
-<details><summary>Which bank holidays fall on my days off?</summary><div id="dates"></div></details>
 </div>
 <article class="narrow">
+<h2>What happens to pay when you drop a day?</h2>
+<p>For a 27-hour 15-minute week split evenly across five days, each day is 5 hours 27 minutes. Drop one day and you work 21 hours 48 minutes. At an illustrative £15 an hour, that’s £81.75 less each week, or £4,251 less over 52 paid weeks. Keeping the same weekly hours keeps your basic gross pay unchanged.</p>
+<p>We multiply paid hours by your hourly rate before tax, National Insurance, pension deductions, or other deductions. We use the same rate throughout, with 52 paid weeks a year and 12 equal monthly averages. Overtime premiums, unpaid weeks, bonuses, and changes to holiday pay are excluded. Check proposed terms with your employer.</p>
 <h2>Is it better to take Monday or Friday off?</h2>
 <div class="example"><p>In England and Wales in 2027, both choices give you 52 long weekends. If bank holidays are extra days off only when you’re due to work, taking Friday off gives you 163 fixed days off, compared with 159 for Monday.</p></div>
 <p>Five of the eight bank holidays fall on Mondays and two fall on Fridays. The calendar also has one more Friday than Monday. Together that gives Friday a four-day advantage. If you’d prefer to work no more than two days in a row, try Wednesday.</p>
+<h2>Which two days should I take off in a five-day week?</h2>
+<p>With Monday to Friday fixed, your days off are Saturday and Sunday. If you can work weekends, there are 21 pairs to compare. For example, Wednesday and Sunday off means you work at most three days in a row. Saturday and Sunday off gives you a full weekend each week.</p>
+<p>Working six days and choosing “Change which days I work” compares all seven possible rest days. The calculator repeats the same pattern every week. For rotating shifts, use the <a href="/weekends-off-calculator/">Shift Worker Weekends Off Calculator</a>.</p>
 <h2>Which days should I work part-time?</h2>
-<p>For a three-day week, compare all ten combinations of two weekdays off. Taking Monday and Friday off gives you a four-day weekend. Taking Tuesday and Thursday off spreads the work across the week. The calculator assumes you have Saturdays and Sundays off and work equal paid hours on each working day.</p>
+<p>For a three-day week, compare all ten combinations of two weekdays off. Taking Monday and Friday off gives you a four-day weekend. Taking Tuesday and Thursday off spreads the work across the week. Choose “Change which days I work” and “Any of seven days” to compare all 35 three-day patterns.</p>
 <h2>How do compressed hours affect bank holidays?</h2>
 <p>If you work 36 hours over four days, each day is nine hours. Under the shared allowance option, six bank holiday closures use 54 hours. With 180 hours agreed for the year, you’d have 126 hours left to book. Use your own allowance from HR, including any pro-rata adjustment.</p>
 <p>Employers can include bank holidays in annual leave. Check how your contract handles closures and days in lieu before choosing a pattern. See <a href="https://www.acas.org.uk/checking-holiday-entitlement/bank-holidays-and-christmas">Acas guidance on bank holidays</a> and <a href="https://www.gov.uk/holiday-entitlement-rights">GOV.UK holiday entitlement guidance</a>. This planner is a guide. Confirm the figures with HR.</p>
-<details><summary>What counts as a long weekend?</summary><p>A Saturday and Sunday with the Friday, Monday, or both off. Each weekend counts once. The longest break counts all consecutive days off, including midweek breaks. Workdays and fixed days off exclude any leave you still have to book.</p></details>
+<details><summary>What counts as a complete or long weekend?</summary><p>A complete weekend means both Saturday and Sunday off. A long weekend also includes Friday, Monday, or both. Each weekend counts once. The longest break counts all consecutive days off, including midweek breaks. Workdays and fixed days off exclude any leave you still have to book.</p></details>
+<details><summary>How can I keep more annual leave to book myself?</summary><p>Choose “Deduct from leave allowance” and enter your agreed hours, then rank by leave hours left. Fewer closures on working days leave you more hours to book yourself. With “Time back if already off”, we compare hours credited instead. The bank holiday ranking counts scheduled workdays before any closures, even if you work on bank holidays.</p></details>
 <details><summary>How does the five-year comparison work?</summary><p>Each calendar year runs from 1 January to 31 December. We count only days inside that year, so a break spanning New Year is split. Five-year totals add the separate years. Longest breaks and work runs show the highest yearly figure. Leave balances are shown separately each year with no assumed carry-over.</p></details>
 <details><summary>Where do the dates come from?</summary><p>We check <a href="https://www.gov.uk/bank-holidays">GOV.UK bank holidays</a> and keep a saved copy for when the feed is unavailable. For years beyond the published calendar we estimate the usual dates, including Easter and substitute weekdays. Changes, one-off holidays, and local closures can affect your results.</p></details>
 <a class="row" href="/annual-leave-maximiser/">Plan the best days to book off with the Annual Leave Maximiser <span>→</span></a>

@@ -67,6 +67,7 @@
 <div class="crumb"><a href="/">JaquesLab</a> / <a href="/tools/">Tools</a> / Duvet care</div>
 <h1>Duvet Washing Machine <em>Checker</em></h1>
 <p>Will your duvet fit in your washing machine? Check one dry duvet against the care label and your machine’s limits, then <a href="#compare">compare home and launderette costs</a>.</p>
+<div id="unitBar"><button type="button" value="0">Metric</button><input type="range" id="units" aria-label="Measurement system" min="0" max="1" step="1" value="0" autocomplete="off"><button type="button" value="1">Imperial</button></div>
 <noscript>Enable JavaScript to check your duvet. You can still read the size guide below.</noscript>
 <div class="layout">
 <form id="checker" autocomplete="off">
@@ -78,12 +79,12 @@
 <label>Filling<select id="fill"><option>Unknown</option><option>Synthetic</option><option>Feather or down</option><option>Wool</option><option>Silk or other</option></select></label>
 <label>Does the label allow machine washing?<select id="care"><option value="unknown">I need to check</option><option value="yes">Yes, following the label</option><option value="no">No, including hand wash only</option></select></label>
 <h2>Your washing machine</h2>
-<label>Rated capacity (kg)<input id="capacity" type="number" min="0.1" max="100" step="any" value="9" required></label>
+<label>Rated capacity (<span class="massUnit">kg</span>)<input id="capacity" type="number" min="0.1" max="100" step="any" value="9" required></label>
 <label>Does the programme allow this size, filling, and the care label’s wash settings?<select id="manual"><option value="unknown">I haven’t checked the manual</option><option value="yes">Yes, I’ve checked all restrictions</option><option value="no">No, it excludes this duvet</option></select></label>
-<p>Enter any limits listed for this programme. Leave a box blank if it doesn’t apply. Weigh the whole dry duvet without its removable cover.</p>
+<p>Enter any limits listed for this programme. Leave a box blank if it doesn’t apply. Weigh the whole dry duvet without its removable cover. We show weights to two decimal places and check limits using your original entries.</p>
 <div class="pairing">
-<label>Dry duvet (kg)<input id="weight" type="number" step="any" min="0.01" max="100" placeholder="If known"></label>
-<label>Max load (kg)<input id="limit" type="number" step="any" min="0.01" max="100" placeholder="Programme"></label>
+<label>Dry duvet (<span class="massUnit">kg</span>)<input id="weight" type="number" step="any" min="0.01" max="100" placeholder="If known"></label>
+<label>Max load (<span class="massUnit">kg</span>)<input id="limit" type="number" step="any" min="0.01" max="100" placeholder="Programme"></label>
 </div>
 <label>Maximum tog for this programme<input id="maxTog" type="number" step="any" min="0.1" max="100" placeholder="If specified"></label>
 <label>Does it fit loosely with room to move?<select id="fit"><option value="unknown">Not checked yet</option><option value="yes">Yes, it can move freely</option><option value="no">No, it’s tightly packed</option></select></label>
@@ -123,13 +124,13 @@
 <button type="reset" class="quiet">Reset example prices</button>
 </form></div>
 <article class="narrow">
-<h2>Can I wash a king-size duvet in an 8 kg or 9 kg washing machine?</h2>
-<p>Possibly. The <a href="https://www.hotpoint.co.uk/blog/buying-guides/laundry/washing-machines/duvet-sizes">Hotpoint duvet guide</a> gives 8 kg as a starting point for a king and suggests 9 kg for more room. The programme on your model may have a smaller limit. For example, the <a href="https://storage.beko.co.uk/bekoupload/manuals/WMX86231W.pdf#page=29">Beko WMX86231W manual</a> limits its duvet cycle to one double fibre duvet up to 200 × 200 cm.</p>
+<h2>Can I wash a king-size duvet in a machine rated at <span data-kg="8">8.00 kg</span> or <span data-kg="9">9.00 kg</span>?</h2>
+<p>Possibly. The <a href="https://www.hotpoint.co.uk/blog/buying-guides/laundry/washing-machines/duvet-sizes">Hotpoint duvet guide</a> gives <span data-kg="8">8.00 kg</span> as a starting point for a king and suggests <span data-kg="9">9.00 kg</span> for more room. The programme on your model may have a smaller limit. For example, the <a href="https://storage.beko.co.uk/bekoupload/manuals/WMX86231W.pdf#page=29">Beko WMX86231W manual</a> limits its duvet cycle to one double fibre duvet up to 200 × 200 cm.</p>
 <h2>What size washing machine do I need for a duvet?</h2>
-<p>These general starting points use Hotpoint’s size guidance. The kg figure refers to the machine rating. It doesn’t tell you how much the duvet weighs.</p>
-<table><thead><tr><th>UK duvet</th><th>Machine rating to check</th></tr></thead><tbody><tr><td>Single</td><td>6 kg</td></tr><tr><td>Double</td><td>8 kg</td></tr><tr><td>King</td><td>8 kg</td></tr><tr><td>Super king</td><td>9 kg</td></tr></tbody></table>
+<p>These general starting points use Hotpoint’s size guidance. The weight shown refers to the machine rating. It doesn’t tell you how much the duvet weighs.</p>
+<table><thead><tr><th>UK duvet</th><th>Machine rating to check</th></tr></thead><tbody><tr><td>Single</td><td><span data-kg="6">6.00 kg</span></td></tr><tr><td>Double</td><td><span data-kg="8">8.00 kg</span></td></tr><tr><td>King</td><td><span data-kg="8">8.00 kg</span></td></tr><tr><td>Super king</td><td><span data-kg="9">9.00 kg</span></td></tr></tbody></table>
 <p>Check both the duvet label and the machine handbook. If they conflict or the filling can’t move freely, stop and ask the manufacturer. A larger drum won’t change a hand-wash-only label.</p>
-<details><summary>Can I wash a 13.5 tog duvet at home?</summary><p>Tog measures warmth. Two duvets with the same tog can have different weights and bulk. Check the <a href="https://www.johnlewis.com/buying-guides/duvets-and-pillows-buying-guide">John Lewis tog guide</a>. Use the actual dry weight for a kg limit and compare tog only when the manual specifies a tog limit.</p></details>
+<details><summary>Can I wash a 13.5 tog duvet at home?</summary><p>Tog measures warmth. Two duvets with the same tog can have different weights and bulk. Check the <a href="https://www.johnlewis.com/buying-guides/duvets-and-pillows-buying-guide">John Lewis tog guide</a>. Use the actual dry weight for a weight limit and compare tog only when the manual specifies a tog limit.</p></details>
 <details><summary>Can I tumble dry a feather or down duvet?</summary><p>Check the care label and the dryer manual before choosing a heat setting. Follow the maker’s instructions and make sure the filling is dry throughout before storing it. See the <a href="https://www.soakandsleep.com/pages/duvet-care-guide">Soak &amp; Sleep care guide</a>.</p></details>
 <details><summary>How much does it cost to wash and dry a duvet?</summary><p>At 25p per kWh, 0.9 kWh for washing and 2 kWh for drying cost about 73p in electricity. Add detergent and metered water. At a launderette charging £1 per 10 minutes, 35 minutes needs four blocks, so an £8 wash comes to £12 with drying. Travel, standing charges, and machine wear are excluded.</p></details>
 <a class="row" href="/eco-vs-quick-wash-calculator/">Compare Eco and Quick Wash costs <span>→</span></a>

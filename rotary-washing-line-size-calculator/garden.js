@@ -57,7 +57,7 @@ const Garden=(()=>{
   function fit(radius,diameter,clearance){
     const gap=radius-diameter/2;
     const spare=gap-clearance;
-    const state=gap<=0?'blocked':spare< -1e-8?'tight':'fits';
+    const state=gap<=1e-8?'blocked':spare< -1e-8?'tight':'fits';
     return {gap,spare,state};
   }
   return {nearest,best,fit,models};

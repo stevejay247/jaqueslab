@@ -66,12 +66,13 @@
 <body><header><div class="wrap bar"><a class="brand" href="/"><img src="/assets/mark.svg" alt="">JaquesLab</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="/#apps">Apps</a><a href="/tools/" aria-current="page">Tools</a><a href="/guides/">Guides</a><a class="contact" href="mailto:hello@jaqueslab.uk">Get in touch ↗</a></nav></div></header><main class="wrap calculator">
 <div class="crumb"><a href="/">JaquesLab</a> / <a href="/tools/">Tools</a> / Outdoor drying</div>
 <h1>Rotary Washing Line <em>Size Calculator</em></h1>
-<p>Will a 40 m or 50 m rotary washing line fit in your garden? Check the turning circle, allow space for hanging laundry, and compare six airers on a scale plan.</p>
+<p>Will a rotary washing line fit in your garden? Check the turning circle, allow space for hanging laundry, and compare six airers on a scale plan.</p>
+<div id="unitBar"><button type="button" value="0">Metric</button><input type="range" id="units" aria-label="Measurement system" min="0" max="1" step="1" value="0" autocomplete="off"><button type="button" value="1">Imperial</button></div>
 <noscript>Enable JavaScript to draw your garden. The model dimensions and worked example are below.</noscript>
 <div class="layout">
 <form id="settings" autocomplete="off">
 <h2>Your garden</h2>
-<p>Measure the clear area between fences or walls. Use metres throughout, so 50 cm is 0.5 m.</p>
+<p>Measure the clear area between fences or walls. <span data-imperial="Enter whole feet and inches. You can leave either box blank for zero.">Use metres throughout, so 50 cm is 0.5 m.</span></p>
 <div class="fields"><label>Width (m)<input id="width" value="5"></label><label>Depth (m)<input id="depth" value="4.5"></label></div>
 <label>Socket position<select id="position"><option value="best">Find the most space</option><option value="centre">Centre of the garden</option><option value="fixed">Use my socket position</option></select></label>
 <div id="socket" class="fields" hidden><label>From left (m)<input id="sx" value="2.5"></label><label>From top (m)<input id="sy" value="2.25"></label></div>
@@ -86,7 +87,7 @@
 <label>Room to stand and reach (m)<input id="standing" value="0.6"></label>
 <p>Allow space to peg out and collect washing, including room for your basket or a mobility aid.</p>
 <label>Extra space for washing blowing out (m)<input id="wind" value="0.3"></label>
-<p>We add both distances on every side. The 60 cm and 30 cm examples are adjustable. Allow more for large sheets or an exposed garden. Follow the maker’s instructions in windy weather.</p>
+<p>We add both distances on every side. <span data-imperial="Both allowances are adjustable.">The 60 cm and 30 cm examples are adjustable.</span> Allow more for large sheets or an exposed garden. Follow the maker’s instructions in windy weather.</p>
 <div class="buttons"><button class="btn">View plan ↓</button><button type="reset" class="quiet">Reset</button></div>
 </form>
 <div id="result" tabindex="-1">
@@ -105,8 +106,8 @@
 </div>
 <article class="narrow">
 <h2>How much space does a rotary washing line need?</h2>
-<p>Use the diameter of the circle traced by the arm tips as they turn. The 40 m or 50 m on the box describes the total drying line. Two airers with the same line length can need different amounts of space.</p>
-<div class="example"><p><strong>Example for a 4.5 m wide space</strong></p><p>With the pole in the middle and 60 cm to stand plus 30 cm for laundry movement on each side, the largest turning diameter is 4.5 − 0.9 − 0.9 = <strong>2.7 m</strong>. Assuming there’s at least as much depth and no obstacles, the 2.61 m Argos Home 50 m fits. The 2.95 m Brabantia Topspinner turns but leaves less than 90 cm each side.</p></div>
+<p>Use the diameter of the circle traced by the arm tips as they turn. <span data-imperial="The advertised length in feet describes the total drying line.">The 40 m or 50 m on the box describes the total drying line.</span> Two airers with the same line length can need different amounts of space.</p>
+<div class="example"><p><strong><span data-imperial="Example for a 15 ft wide space">Example for a 4.5 m wide space</span></strong></p><p><span data-imperial="With the pole in the middle and 2 ft to stand plus 1 ft for laundry movement on each side, the largest turning diameter is 15 − 3 − 3 = ">With the pole in the middle and 60 cm to stand plus 30 cm for laundry movement on each side, the largest turning diameter is 4.5 − 0.9 − 0.9 = </span><strong><span data-imperial="9 ft">2.7 m</span></strong>. Assuming there’s at least as much depth and no obstacles, <span data-imperial="the Argos Home four-arm model with an 8 ft 6.8 in circle fits. The Brabantia Topspinner turns but leaves less than 3 ft each side.">the 2.61 m Argos Home 50 m fits. The 2.95 m Brabantia Topspinner turns but leaves less than 90 cm each side.</span></p></div>
 <h2>Rotary washing line turning circles</h2>
 <p>Check the exact model and version before buying. These links open the manufacturer’s or retailer’s specifications.</p>
 <table><thead><tr><th>Model and drying length</th><th>Diameter</th></tr></thead><tbody>
@@ -119,7 +120,7 @@
 </tbody></table>
 <details><summary>How much room should I leave for hanging washing and wind?</summary><p>Stand with your basket as if you were reaching up to peg a sheet, then measure how much space you use. Add a separate allowance for laundry moving beyond the arms. We reserve both around the full circle so you can reach all sides. Wind movement depends on the item and conditions. This plan can’t predict gusts or assess wind safety.</p></details>
 <details><summary>How do I measure an existing rotary airer?</summary><p>Measure horizontally from the centre of the pole to the furthest arm tip when fully open. Double that distance for the turning diameter. This works for three or four arms. Choose “Enter my own diameter” to check it.</p></details>
-<details><summary>How does the calculator find the best position?</summary><p>For each possible socket it checks the shortest distance to a boundary or obstacle, including diagonal distances to corners. It subtracts your extra clearance and doubles what’s left. The automatic search uses centimetre steps and favours a central position when there’s a tie. The reported diameter rounds down to the nearest centimetre.</p></details>
+<details><summary>How does the calculator find the best position?</summary><p>For each possible socket it checks the shortest distance to a boundary or obstacle, including diagonal distances to corners. It subtracts your extra clearance and doubles what’s left. <span data-imperial="The automatic search uses steps of about 0.4 in and favours a central position when there’s a tie. The maximum diameter rounds down to the nearest tenth of an inch.">The automatic search uses centimetre steps and favours a central position when there’s a tie. The reported diameter rounds down to the nearest centimetre.</span></p></details>
 <details><summary>What if my garden is L-shaped?</summary><p>Enter the full rectangle, then mark the missing corner as an excluded area. For irregular obstacles, draw a rectangle large enough to cover the whole obstruction, including any overhang.</p></details>
 <details><summary>Does the plan show where to install a ground spike?</summary><p>It checks horizontal space only. Check overhead obstructions, ground conditions, buried services, and your model’s installation instructions separately before doing any work.</p></details>
 <a class="row" href="/duvet-washing-machine-calculator/">Will your duvet fit in your washing machine? <span>→</span></a>

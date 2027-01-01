@@ -34,50 +34,93 @@ const DaysOff = (() => {
     const estimated=!dates.some(s=>s.startsWith(y+'-12-')) || dates.length<7;
     return {y,estimated,dates:new Set((estimated?project(y,region):dates).map(s=>Date.parse(s+'T00:00:00Z')/86400000))};
   }
-  function patterns(days) {
-    const result=[];
-    for(let mask=1;mask<32;mask++){
-      const off=[0,1,2,3,4].filter(i=>mask&(1<<i));
-      if(off.length===5-days) result.push(off);
+  function patterns(days,seven=false) {
+    const result=[],available=seven?7:5;
+    for(let mask=0;mask<2**available;mask++){
+      const off=[];
+      for(let i=0;i<available;i++)if(mask&(1<<i))off.push(i);
+      if(off.length===available-days)result.push(off);
     }
     return result;
   }
   function yearStats(off,cal,opts) {
     const {y,dates}=cal;
     const {policy,hours,allowance}=opts;
-    let work=0,closed=0,rest=0,weekends=0,longest=0,run=0,streak=0,maxWork=0,first=0;
+    let closedMinutes=0,work=0,full=0,onDuty=0,closed=0,rest=0,weekends=0,longest=0,run=0,streak=0,maxWork=0,first=0;
     const begin=day(y,1,1),end=day(y+1,1,1);
     for(let d=begin;d<end;d++){
-      const w=weekday(d),scheduled=w<5&&!off.includes(w);
+      const w=weekday(d),scheduled=(opts.seven||w<5)&&!off.includes(w);
       const holiday=dates.has(d);
       if(holiday&&!scheduled) rest++;
+      if(holiday&&scheduled) onDuty++;
       const closure=holiday&&scheduled&&policy!=='work';
-      if(closure) closed++;
+      if(closure){closed++;closedMinutes+=opts.week[w];}
       if(scheduled&&!closure){
         work++; run=0; maxWork=Math.max(maxWork,++streak);
       } else {
         streak=0; run++;
         if(run>longest){longest=run;first=d-run+1;}
+        if(w===6&&run>=2) full++;
         // Count once, on Sunday if Friday was free, otherwise on Monday.
         if((w===6&&run>=3)||(w===0&&run===3)) weekends++;
       }
     }
-    const balance=policy==='pool'?allowance-closed*hours:policy==='lieu'?rest*hours:0;
-    return {y,work,closed,rest,weekends,longest,first,maxWork,balance,free:end-begin-work};
+    const balance=policy==='pool'?allowance-closedMinutes/60:policy==='lieu'?rest*hours:0;
+    return {y,work,full,onDuty,closed,rest,weekends,longest,first,maxWork,balance,free:end-begin-work};
   }
-  function compare(cals,opts){
-    const rows=patterns(opts.days).map(off=>{
-      const years=cals.map(c=>yearStats(off,c,opts));
-      const total=k=>years.reduce((n,a)=>n+a[k],0);
-      const max=k=>Math.max(...years.map(a=>a[k]));
-      return {off,years,work:total('work'),free:total('free'),closed:total('closed'),balance:total('balance'),
-        weekends:total('weekends'),longest:max('longest'),maxWork:max('maxWork')};
-    });
-    const score=r=>opts.goal==='maxWork'?-r.maxWork:r[opts.goal];
-    rows.sort((a,b)=>score(b)-score(a));
-    for(const r of rows) r.best=Math.abs(score(r)-score(rows[0]))<1e-7;
+  const sum=week=>week.reduce((a,b)=>a+b,0);
+  const indexes=(week,working)=>week.flatMap((v,i)=>!!v===working?[i]:[]);
+  function evaluate(cals,week,opts){
+    const off=indexes(week,false);
+    const years=cals.map(c=>yearStats(off,c,{...opts,seven:true,week,hours:sum(week)/60/(7-off.length)}));
+    const total=k=>years.reduce((n,a)=>n+a[k],0);
+    const max=k=>Math.max(...years.map(a=>a[k]));
+    return {week,off,years,minutes:sum(week),full:total('full'),onDuty:total('onDuty'),work:total('work'),free:total('free'),
+      closed:total('closed'),balance:total('balance'),weekends:total('weekends'),longest:max('longest'),maxWork:max('maxWork')};
+  }
+  function rank(rows,goal,breakTies=false){
+    const score=r=>goal==='maxWork'?-r.maxWork:r[goal];
+    rows.sort((a,b)=>score(b)-score(a)||(breakTies ? b.minutes-a.minutes||b.free-a.free : 0));
+    for(const r of rows)r.best=Math.abs(score(r)-score(rows[0]))<1e-7;
     return rows;
   }
-  return {compare,patterns,calendar,project,iso};
+  // Retain the public comparison interface for uniform schedules.
+  function compare(cals,opts){
+    return rank(patterns(opts.days,opts.seven).map(off=>{
+      const week=Array.from({length:7},(_,i)=>(!opts.seven&&i>=5)||off.includes(i)?0:opts.hours*60);
+      return {...evaluate(cals,week,opts),off};
+    }),opts.goal);
+  }
+  function propose(cals,current,opts){
+    const before=evaluate(cals,current,opts);
+    const work=indexes(current,true);
+    const rows=[];
+    for(const off of patterns(opts.days,true)){
+      const kept=work.filter(i=>!off.includes(i));
+      const removed=work.filter(i=>off.includes(i));
+      if(removed.some(i=>opts.fixed?.includes(i)))continue;
+      const added=before.off.filter(i=>!off.includes(i));
+      if(opts.swap){
+        if(!opts.seven&&[5,6].some(i=>!off.includes(i)))continue;
+      }else if(added.length)continue;
+      const week=current.map((v,i)=>off.includes(i)?0:v);
+      if(opts.swap){
+        added.forEach((d,i)=>week[d]=current[removed[i]]);
+      }else if(opts.keep){
+        // Allocate whole paid minutes without losing any time to rounding.
+        const each=Math.floor(before.minutes/kept.length);
+        kept.forEach((d,i)=>week[d]=each+Number(i<before.minutes%kept.length));
+      }
+      if(week.some(v=>v>1440))continue;
+      const row=evaluate(cals,week,{...opts,allowance:opts.nextAllowance??opts.allowance});
+      rows.push({...row,removed,added});
+    }
+    return {before,rows:rank(rows,opts.goal,true)};
+  }
+  function pay(minutes,rate){
+    const weekly=minutes*rate/60;
+    return [weekly,weekly*52/12,weekly*52];
+  }
+  return {compare,propose,pay,patterns,calendar,project,iso};
 })();
 if(typeof module!=='undefined')module.exports=DaysOff;

@@ -67,11 +67,12 @@
 <div class="crumb"><a href="/">JaquesLab</a> / <a href="/tools/">Tools</a> / Curtains</div>
 <h1>Curtain Hook <em>Spacing</em> Calculator</h1>
 <p>Find the exact pockets to use on pencil-pleat tape, or mark hook positions in centimetres or inches. Tick off each hook as you fit it.</p>
+<div id="unitBar"><button type="button" value="0">Metric</button><input type="range" id="units" aria-label="Measurement system" min="0" max="1" step="1" value="0" autocomplete="off"><button type="button" value="1">Imperial</button></div>
 <noscript>Enable JavaScript to calculate your layout, or use the worked example below.</noscript>
 <div class="layout">
 <form id="settings" autocomplete="off">
 <h2>Your curtains</h2>
-<label>Work with<select id="mode"><option value="pockets">Pencil-pleat pockets</option><option value="cm">Width in centimetres</option><option value="in">Width in inches</option></select></label>
+<label>Work with<select id="mode"><option value="pockets">Pencil-pleat pockets</option><option value="width">Gathered width (cm)</option></select></label>
 <label>Curtains<select id="panels"><option value="2">Matching pair</option><option value="1">Single curtain</option></select></label>
 <label><span id="sizeLabel"></span><input id="size" type="number" value="61" required></label>
 <p id="hint"></p>
@@ -80,7 +81,7 @@
 <label>How are you counting?<select id="basis"><option value="each">Hooks per curtain</option><option value="total">Total hooks for the pair</option><option value="gap">Maximum gap between hooks</option></select></label>
 <label id="fixed">Hooks or gliders<input id="count" type="number" min="2" max="1000" value="9" required></label>
 <label id="limit" hidden><span id="gapLabel"></span><input id="gap" type="number" min="0.01" step="0.01" placeholder="Enter your chosen gap"></label>
-<p>Changes update the plan and clear your ticks.</p>
+<p>Changing the layout clears your ticks. Switching units keeps them.</p>
 <div class="buttons"><button class="btn">View plan ↓</button><button class="quiet" type="reset">Reset example</button></div>
 </form>
 <div id="result" tabindex="-1">
@@ -98,10 +99,10 @@
 <p>The calculator rounds each position from the first hook, so rounding errors don’t build up along the tape. The right curtain reverses the pattern. If you’re standing behind the curtains looking at the tape, the room’s left is on your right. Mark the room-left edge of each curtain before turning it over.</p>
 <h2>How many hooks or gliders do I need per curtain?</h2>
 <p>Count the usable attachment points on your track or pole. If 24 gliders are split evenly between two curtains, enter 24 as the total or 12 per curtain. Include any fixed end points that take a hook. For unequal curtains, calculate each separately, entering the end allowances from the room’s left to right.</p>
-<p>Buying hooks? Choose a width unit and select maximum gap. Use the finished, gathered width of one curtain and the spacing your supplier recommends. For a 120 cm curtain with a 5 cm inset at each end, the hooks cover 110 cm. A maximum gap of 10 cm gives 11 gaps and 12 hooks, including both ends.</p>
+<p>Buying hooks? Choose gathered width and select maximum gap. Use the finished, gathered width of one curtain and the spacing your supplier recommends. <span id="exampleUnits">For a 120 cm curtain with a 5 cm inset at each end, the hooks cover 110 cm. A maximum gap of 10 cm gives 11 gaps and 12 hooks, including both ends.</span></p>
 <details><summary>What if the first few pockets are sewn shut?</summary><p>Count them in the total and enter how many to skip at that edge. With two empty outer pockets, the first hook on the left curtain goes in pocket 3. The right curtain leaves the last two empty.</p></details>
 <details><summary>Can I use this for eyelet or pinch-pleat curtains?</summary><p>This plan assumes you can choose where to put each hook. If your curtain already has fixed hanging points, use those positions and follow the maker’s instructions.</p></details>
-<details><summary>Will my ticks be saved?</summary><p>The plan runs in your browser. Changing an input or reloading clears your ticks. Print the plan if you want to keep a copy.</p></details>
+<details><summary>Will my ticks be saved?</summary><p>The plan runs in your browser. Changing the layout or reloading clears your ticks. Print the plan if you want to keep a copy.</p></details>
 <a class="row" href="/tools/">All free tools <span>→</span></a>
 </article>
 <aside class="end-banner" aria-label="Advertisements">
