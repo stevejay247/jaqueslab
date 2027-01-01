@@ -46,8 +46,7 @@ em:after{content:"";position:absolute;bottom:-12px;left:47%;width:51%;height:10p
 .grid,.pair{display:grid;gap:22px;grid-template-columns:repeat(3,1fr)}
 .pair{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px}
 .card,form,.show,.tour{border-radius:26px;padding:32px;position:relative}
-.card{transition:transform .2s;font-weight:400}
-a.card:hover{transform:translateY(-5px)}
+.card{font-weight:400}
 .colour0{background:#e4efff}
 .colour1{background:#f1e9fa}
 .colour2{background:#dcf5e9}
@@ -128,7 +127,50 @@ footer .bar{flex-direction:column;gap:15px}
 .slide p{min-height:8em}
 .row h3{font-size:21px}
 }
-@media(prefers-reduced-motion:reduce){.card{transition:none}}
+/* Motion is optional. Content stays visible without scripts or animations. */
+@keyframes arrive {
+  from { opacity:.25; transform:translateY(12px) }
+  to { opacity:1; transform:translateY(0) }
+}
+@keyframes draw-line {
+  from { clip-path:inset(0 100% 0 0) }
+  to { clip-path:inset(0) }
+}
+@keyframes menu-in {
+  from { opacity:0; transform:translateY(-6px) }
+  to { opacity:1; transform:translateY(0) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero h1 em::after { animation:draw-line 420ms 100ms ease-out backwards }
+  .card.arrive {
+    animation:arrive 360ms cubic-bezier(.2,.7,.3,1) backwards;
+  }
+  @media (min-width:801px) {
+    .pair .card:nth-child(2),.directory .card:nth-child(even),
+    #apps .grid .card:nth-child(2) { animation-delay:55ms }
+    #apps .grid .card:nth-child(3) { animation-delay:110ms }
+    nav a:not(.contact) { position:relative }
+    nav a:not(.contact)::after {
+      content:""; position:absolute; inset:auto 0 -4px; height:2px;
+      background:var(--green); transform-origin:left;
+      transform:scaleX(0); transition:transform 180ms ease-out;
+    }
+    nav a:is(:hover,:focus-visible,[aria-current="page"])::after { transform:scaleX(1) }
+  }
+  @media (max-width:800px) {
+    nav.open { animation:menu-in 180ms ease-out }
+  }
+  @media (hover:hover) and (pointer:fine) {
+    .card .icon,.card .arrow,.tool-link .icon,.row > span,.directory b {
+      transition:transform 200ms ease-out;
+    }
+    .directory b { display:inline-block }
+    .card:hover .icon,.tool-link:hover .icon { transform:scale(1.045) }
+    .card:hover .arrow { transform:translate(2px,-2px) }
+    .row:hover > span,.directory .card:hover b { transform:translateX(4px) }
+  }
+}
+
 article section{padding:0 0 12px}
 
 /* One manual banner after the page content. */

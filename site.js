@@ -132,3 +132,21 @@ function setupClocks(form,update) {
   }
   switchClock();
 }
+
+// Reveal each card once. Never hide content while waiting for the observer.
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const cards = document.querySelectorAll('#apps .card, .directory .card');
+  if (cards.length) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        const card = entry.target;
+        if (card.matches(':focus-within')) continue;
+        card.classList.add('arrive');
+        card.addEventListener('animationend', () => card.classList.remove('arrive'), { once:true });
+      }
+    });
+    cards.forEach(card => observer.observe(card));
+  }
+}
